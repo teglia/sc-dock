@@ -5,9 +5,9 @@ use serde::Serialize;
 
 use crate::catalog::Catalog;
 
-pub const PLUGIN_UUID: &str = "com.cloudimperiumgames.stardeck";
+pub const PLUGIN_UUID: &str = "com.pillarpoint.scdock";
 
-pub const PLUGIN_NAME: &str = "StarDeck";
+pub const PLUGIN_NAME: &str = "SC Dock";
 
 pub const GAME_EXES: &[&str] = &["StarCitizen.exe", "StarCitizenDev.exe"];
 
@@ -15,9 +15,9 @@ const SDK_VERSION: u8 = 3;
 
 const MINIMUM_SOFTWARE_VERSION: &str = "7.1";
 
-const CATEGORY: &str = PLUGIN_NAME;
+const CATEGORY: &str = "SC Dock (Unofficial)";
 
-const CODE_PATH_WIN: &str = "sc-streamdeck.exe";
+const CODE_PATH_WIN: &str = "scdock.exe";
 
 const PROPERTY_INSPECTOR: &str = "propertyinspector/pi.html";
 
@@ -195,7 +195,7 @@ const KEY_TYPES: &[KeyType] = &[
     KeyType {
         id: "page-nav",
         name: "Profile Navigation",
-        tooltip: "Move between the pages of a StarDeck profile: a tab, home, next, previous or a page key.",
+        tooltip: "Move between the pages of a SC Dock profile: a tab, home, next, previous or a page key.",
         controller: Controller::Keypad,
         states: SINGLE_SLOT,
         multi_action: false,
@@ -478,12 +478,13 @@ fn key_type(id: &str) -> Result<&'static KeyType> {
 
 pub fn build(_catalog: &Catalog, declarations: &[crate::profiles::Declaration]) -> String {
     let manifest = Manifest {
-        name: PLUGIN_NAME.to_string(),
+        name: CATEGORY.to_string(),
         version: version(),
-        author: "Cloud Imperium Games".to_string(),
+        author: "Pillarpoint, from code by Cloud Imperium Games".to_string(),
         uuid: PLUGIN_UUID.to_string(),
         description: "Ship telemetry and action triggers for Star Citizen. \
-                      Requires the in-game telemetry service to be enabled."
+                      Requires the in-game telemetry service to be enabled. \
+                      Unofficial: not endorsed or supported by Cloud Imperium Games."
             .to_string(),
         icon: "imgs/plugin".to_string(),
         category: CATEGORY.to_string(),

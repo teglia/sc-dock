@@ -72,25 +72,17 @@ fn the_picker_s_built_ins_are_the_plugin_s() {
         })
         .collect();
     let expected = [
-        ("", Hazard::Visor, "radiation__Radiation"),
-        ("common", Hazard::Common, "radiation__icon_common_radiation"),
-        (
-            "ringed",
-            Hazard::Ringed,
-            "radiation__icon_common_bio_hazard",
-        ),
-        (
-            "damage",
-            Hazard::Damage,
-            "radiation__icon_common_status_widget_radiation_damage",
-        ),
-        ("suit", Hazard::Suit, "radiation__RadiationMan"),
-        ("skull", Hazard::Skull, "radiation__icon_common_misc_hazard"),
+        ("", Hazard::Visor, "radiation"),
+        ("common", Hazard::Common, "radiation-ring"),
+        ("ringed", Hazard::Ringed, "radiation-sign"),
+        ("damage", Hazard::Damage, "radiation-damage"),
+        ("suit", Hazard::Suit, "radiation-person"),
+        ("skull", Hazard::Skull, "radiation-danger"),
     ];
     assert_eq!(rows.len(), expected.len(), "{rows:?}");
     for ((value, id), (want, hazard, stem)) in rows.into_iter().zip(expected) {
         assert_eq!(value, want);
-        assert_eq!(id, format!("11-hazard/{stem}"));
+        assert_eq!(id, format!("6-hazard/{stem}"));
         assert_eq!(
             Icon::read((!value.is_empty()).then_some(value)),
             Icon::Builtin(hazard)

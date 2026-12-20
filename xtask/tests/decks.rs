@@ -88,6 +88,18 @@ fn every_deck_has_the_pages_the_brief_gives_it() {
         ("virtual", seven_pages()),
         ("mini", seven_pages()),
         ("neo", seven_pages()),
+        (
+            "n4-pro",
+            vec![
+                "Flight",
+                "Ship",
+                "Ship Weapons",
+                "On Foot",
+                "Mining",
+                "Salvage",
+                "Scanning",
+            ],
+        ),
         ("mobile", seven_pages()),
     ]);
     let decks = decks();
@@ -110,10 +122,16 @@ fn dials_one_to_three_are_pilot_nav_and_mission_on_every_page() {
                         .and_then(|dial| dial.dial.as_deref())
                 })
                 .collect();
+            // Four dials: in a ship the N4 Pro gives its first to the ship instead.
+            let lead = if deck.device.id == "n4-pro" && page.name != "On Foot" {
+                "encoder-ship"
+            } else {
+                "encoder-pilot"
+            };
             assert_eq!(
                 first,
                 [
-                    Some("encoder-pilot"),
+                    Some(lead),
                     Some("encoder-navigation"),
                     Some("encoder-mission")
                 ],
@@ -133,10 +151,10 @@ fn status_keeps_one_slot_on_every_page() {
             .iter()
             .map(|page| slots_of(page, KeyKind::Status))
             .collect();
-        if deck.device.id == "plus" {
+        if ["plus", "n4-pro"].contains(&deck.device.id.as_str()) {
             assert!(
                 slots.iter().all(Vec::is_empty),
-                "{}: the brief gives the + no STATUS key, so it has none: {slots:?}",
+                "{}: ten keys or fewer with dials leave no room for a STATUS key: {slots:?}",
                 deck.name
             );
             continue;
@@ -196,7 +214,7 @@ fn the_page_key_keeps_one_slot_on_every_page() {
     }
     assert_eq!(
         checked,
-        BTreeSet::from(["plus-xl", "xl", "mk2", "galleon", "virtual", "mini", "mobile"])
+        BTreeSet::from(["plus-xl", "xl", "mk2", "galleon", "virtual", "mini", "mobile", "n4-pro"])
     );
 }
 
@@ -260,7 +278,7 @@ fn hit_and_prox_keep_their_flight_slots_on_mine_and_salv() {
     }
     let mut expected = BTreeSet::new();
     for id in [
-        "plus", "plus-xl", "xl", "mk2", "galleon", "virtual", "mobile", "neo",
+        "plus", "plus-xl", "xl", "mk2", "galleon", "virtual", "mobile", "neo", "n4-pro",
     ] {
         for sub in ["Mining", "Salvage"] {
             expected.insert((id, sub, "ann_hit"));

@@ -13,7 +13,7 @@ use crate::render::art;
 use crate::render::svg::{n, Svg};
 use crate::style::Rgb;
 
-/// One of the game's hazard icons compiled into the plugin.
+/// One of the hazard icons compiled into the plugin.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Hazard {
     Visor,
@@ -136,16 +136,14 @@ fn is_catalogue_id(id: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || "_-.+/".contains(c))
 }
 
-// The game's hazard icons as they ship in the game client.
+// The hazard icons, drawn for SC Dock.
 const SOURCES: [&str; 6] = [
-    include_str!("../../../../../tools/sc-icons/11-hazard/radiation__Radiation.svg"),
-    include_str!("../../../../../tools/sc-icons/11-hazard/radiation__icon_common_radiation.svg"),
-    include_str!("../../../../../tools/sc-icons/11-hazard/radiation__icon_common_bio_hazard.svg"),
-    include_str!(
-        "../../../../../tools/sc-icons/11-hazard/radiation__icon_common_status_widget_radiation_damage.svg"
-    ),
-    include_str!("../../../../../tools/sc-icons/11-hazard/radiation__RadiationMan.svg"),
-    include_str!("../../../../../tools/sc-icons/11-hazard/radiation__icon_common_misc_hazard.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation-ring.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation-sign.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation-damage.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation-person.svg"),
+    include_str!("../../../../../tools/icons/6-hazard/radiation-danger.svg"),
 ];
 
 static BUILTIN: LazyLock<Vec<Art>> =
@@ -498,7 +496,7 @@ pub(super) mod tests {
         pixmap.encode_png().expect("encoding a PNG")
     }
 
-    const SHIPPED: &str = "sc:11-hazard/radiation__Radiation";
+    const SHIPPED: &str = "sc:6-hazard/radiation";
 
     #[test]
     fn the_old_values_name_the_same_art() {
@@ -567,10 +565,7 @@ pub(super) mod tests {
     fn a_shipped_icon_draws_its_shapes_in_the_zone_colour() {
         let bundle = Scratch::new("shipped");
         let source = SOURCES[0];
-        bundle.write(
-            "imgs/icons/11-hazard/radiation__Radiation.svg",
-            source.as_bytes(),
-        );
+        bundle.write("imgs/icons/6-hazard/radiation.svg", source.as_bytes());
         let icon = Icon::parse(SHIPPED).expect("a catalogue id");
         preload(icon, &bundle.0);
         let colour = Rgb(0x12, 0x34, 0x56);

@@ -11,100 +11,36 @@ const BOX: u32 = 20;
 const WHITE: &str = "#ffffff";
 
 enum Art {
-    /// A `tools/sc-icons` glyph, made tintable.
+    /// A `tools/icons` glyph, made tintable.
     Glyph(&'static str),
-    /// The brand badge, `tools/brand/stardeck_emblem.svg`.
+    /// The plugin's badge, `tools/brand/emblem.svg`.
     Emblem,
-    /// Line art in a 20 px box: white strokes on no fill.
-    Drawn(&'static str),
 }
-
-const INSTRUMENT: &str =
-    r#"<circle cx="10" cy="10" r="7.5"/><path d="M2.5 10.5H17.5M6 8H8.5L10 9.5L11.5 8H14"/>"#;
-const MODE: &str = r#"<path d="M10 3L17 7L10 11L3 7Z"/><path d="M3 10.5L10 14.5L17 10.5"/>"#;
 
 /// Each manifest action's icon.
 const ICONS: [(&str, Art); 22] = [
-    (
-        "trigger",
-        Art::Drawn(
-            r#"<rect x="3" y="3" width="14" height="14" rx="3"/><circle cx="10" cy="10" r="3" fill="white" stroke="none"/>"#,
-        ),
-    ),
-    (
-        "state-toggle",
-        Art::Drawn(
-            r#"<rect x="2" y="6" width="16" height="8" rx="4"/><circle cx="14" cy="10" r="2.2" fill="white" stroke="none"/>"#,
-        ),
-    ),
-    (
-        "gauge",
-        Art::Drawn(
-            r#"<path d="M3 14.5A7 7 0 0 1 17 14.5"/><path d="M10 14.5L13.5 9.5"/><circle cx="10" cy="14.5" r="1.4" fill="white" stroke="none"/>"#,
-        ),
-    ),
-    (
-        "boost",
-        Art::Drawn(r#"<path d="M4 5L9 10L4 15M10.5 5L15.5 10L10.5 15"/>"#),
-    ),
-    ("master-mode", Art::Drawn(MODE)),
-    (
-        "operator-mode",
-        Art::Glyph("5-modes/v_set_guns_mode__icon_common_mode_scm_gun.svg"),
-    ),
-    (
-        "quantum-drive",
-        Art::Glyph("8-other/quantum_drive__Engineering_Icon_ItemQuantumDrive.svg"),
-    ),
-    (
-        "navigation",
-        Art::Glyph("8-other/location__icon_common_location_pin.svg"),
-    ),
-    (
-        "mission",
-        Art::Drawn(r#"<path d="M5 18V2.5M5 3.5H15L12.5 7L15 10.5H5"/>"#),
-    ),
-    ("flight-instrument", Art::Drawn(INSTRUMENT)),
-    (
-        "pilot",
-        Art::Glyph("2-player/emote_bored__icon_common_user.svg"),
-    ),
-    (
-        "ship-status",
-        Art::Glyph("3-ship/ship_status__ui_icon_vehicle_ship.svg"),
-    ),
-    (
-        "page-nav",
-        Art::Drawn(
-            r#"<path d="M2.5 16.5V5.5H8.5L10 7.5H17.5V16.5Z"/><path d="M7.5 12H12.5M10.5 10L12.5 12L10.5 14"/>"#,
-        ),
-    ),
-    (
-        "annunciator",
-        Art::Drawn(
-            r#"<rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M6 8.5H14M6 11.5H11"/>"#,
-        ),
-    ),
+    ("trigger", Art::Glyph("9-controls/button.svg")),
+    ("state-toggle", Art::Glyph("9-controls/switch.svg")),
+    ("gauge", Art::Glyph("9-controls/dial-gauge.svg")),
+    ("boost", Art::Glyph("3-flight/cruise.svg")),
+    ("master-mode", Art::Glyph("3-flight/chevrons.svg")),
+    ("operator-mode", Art::Glyph("4-modes/gunsight.svg")),
+    ("quantum-drive", Art::Glyph("2-ship/quantum-drive.svg")),
+    ("navigation", Art::Glyph("7-place/pin.svg")),
+    ("mission", Art::Glyph("9-controls/flag.svg")),
+    ("flight-instrument", Art::Glyph("9-controls/horizon.svg")),
+    ("pilot", Art::Glyph("1-player/person.svg")),
+    ("ship-status", Art::Glyph("2-ship/ship.svg")),
+    ("page-nav", Art::Glyph("9-controls/pages.svg")),
+    ("annunciator", Art::Glyph("9-controls/lamp.svg")),
     ("status", Art::Emblem),
-    ("encoder-master-mode", Art::Drawn(MODE)),
-    ("encoder-instruments", Art::Drawn(INSTRUMENT)),
-    (
-        "encoder-navigation",
-        Art::Glyph("8-other/location__icon_common_location_pin.svg"),
-    ),
+    ("encoder-master-mode", Art::Glyph("3-flight/chevrons.svg")),
+    ("encoder-instruments", Art::Glyph("9-controls/horizon.svg")),
+    ("encoder-navigation", Art::Glyph("7-place/pin.svg")),
     ("encoder-game", Art::Emblem),
-    (
-        "encoder-mission",
-        Art::Drawn(r#"<path d="M5 18V2.5M5 3.5H15L12.5 7L15 10.5H5"/>"#),
-    ),
-    (
-        "encoder-pilot",
-        Art::Glyph("2-player/emote_bored__icon_common_user.svg"),
-    ),
-    (
-        "encoder-ship",
-        Art::Glyph("3-ship/ship_status__ui_icon_vehicle_ship.svg"),
-    ),
+    ("encoder-mission", Art::Glyph("9-controls/flag.svg")),
+    ("encoder-pilot", Art::Glyph("1-player/person.svg")),
+    ("encoder-ship", Art::Glyph("2-ship/ship.svg")),
 ];
 
 /// The manifest path of an action's icon, extension-less.
@@ -136,14 +72,11 @@ fn compose(root: &Path, art: &Art) -> Result<String> {
         r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{BOX}" height="{BOX}" viewBox="0 0 {BOX} {BOX}">"#
     );
     let body = match art {
-        Art::Drawn(shapes) => format!(
-            r#"<g fill="none" stroke="{WHITE}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{shapes}</g>"#
-        ),
         Art::Glyph(path) => nested(&crate::icons::tintable(&read(
             root,
-            &format!("tools/sc-icons/{path}"),
+            &format!("tools/icons/{path}"),
         )?))?,
-        Art::Emblem => nested(&read(root, "tools/brand/stardeck_emblem.svg")?)?,
+        Art::Emblem => nested(&read(root, "tools/brand/emblem.svg")?)?,
     };
     Ok(format!("{open}{body}</svg>"))
 }

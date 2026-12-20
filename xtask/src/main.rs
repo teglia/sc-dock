@@ -8,7 +8,7 @@ use clap::{Parser, Subcommand};
 #[derive(Parser)]
 #[command(
     name = "xtask",
-    about = "Build tasks for StarDeck, the Star Citizen Stream Deck plugin"
+    about = "Build tasks for SC Dock, the Star Citizen Stream Deck plugin"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -42,7 +42,7 @@ enum Command {
 
     /// Generate, build the Windows binary, and pack a `.streamDeckPlugin` that updates in place.
     Package {
-        /// Where to write. Defaults to `dist/StarDeck.streamDeckPlugin`.
+        /// Where to write. Defaults to `dist/SC Dock.streamDeckPlugin`.
         #[arg(long, value_name = "FILE")]
         out: Option<PathBuf>,
 
@@ -53,6 +53,13 @@ enum Command {
         /// Build the binary into the bundle and stop, so that it can be signed before packing.
         #[arg(long)]
         build_only: bool,
+    },
+
+    /// Build the plugin and its scene for VSD Craft (Stream Dock N4 Pro) into `dist/vsd/`.
+    Vsd {
+        /// Use the binary already in the bundle instead of building one.
+        #[arg(long)]
+        skip_build: bool,
     },
 }
 
@@ -71,6 +78,7 @@ fn main() -> Result<()> {
             skip_build,
             build_only,
         } => xtask::package::run(out, skip_build, build_only),
+        Command::Vsd { skip_build } => xtask::vsd::run(skip_build),
         Command::BrandArt => xtask::brand_art::run(),
     }
 }

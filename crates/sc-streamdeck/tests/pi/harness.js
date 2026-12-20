@@ -20,7 +20,7 @@ if (!dir) {
   throw new Error('usage: node harness.js <propertyinspector dir>');
 }
 
-const TRIGGER = 'com.cloudimperiumgames.stardeck.trigger';
+const TRIGGER = 'com.pillarpoint.scdock.trigger';
 
 // ---------------------------------------------------------------------------------------------
 // A DOM, to the depth pi.js reaches
@@ -43,7 +43,7 @@ function buildDocument() {
   root.appendChild(trigger);
 
   // A second section, so `showSection` has something to hide.
-  root.appendChild(element('section', null, { 'data-action': 'com.cloudimperiumgames.stardeck.status' }));
+  root.appendChild(element('section', null, { 'data-action': 'com.pillarpoint.scdock.status' }));
 
   const drift = element('div', 'drift');
   drift.hidden = true;

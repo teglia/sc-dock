@@ -5,18 +5,17 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
-use futures_util::{SinkExt, StreamExt};
+use futures_util::{SinkExt, Stream, StreamExt};
 use sc_telemetry_client::FrameReceiver;
 use sc_telemetry_proto::v1::TriggerableAction;
 use sd_protocol::outbound::SwitchToProfilePayload;
 use sd_protocol::{
-    event_name, AssistantReply, DeckSink, DeckStream, DeviceInfo, Inbound, Outbound, PluginArgs,
-    Settings,
+    event_name, AssistantReply, DeckSink, DeviceInfo, Inbound, Outbound, PluginArgs, Settings,
 };
 use serde_json::json;
 use tokio::sync::mpsc::{unbounded_channel, Receiver, UnboundedReceiver, UnboundedSender};
 use tokio::task::JoinHandle;
-use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::{Error as WsError, Message};
 
 use crate::actions::Drift;
 use crate::assistant::{self, AssistantError, Schemas};
@@ -283,7 +282,10 @@ impl Plugin {
         });
     }
 
-    pub async fn run(mut self, mut events: DeckStream) -> anyhow::Result<()> {
+    pub async fn run<S>(mut self, mut events: S) -> anyhow::Result<()>
+    where
+        S: Stream<Item = Result<Message, WsError>> + Unpin,
+    {
         let mut status_rx = self.game.status_receiver();
         let mut actions_rx = self.game.actions_receiver();
 
@@ -487,11 +489,11 @@ impl Plugin {
         if switches.is_empty() {
             self.deck
                 .logger()
-                .warn("Install profiles: no attached deck has a StarDeck profile in this build");
+                .warn("Install profiles: no attached deck has a SC Dock profile in this build");
             return;
         }
         self.deck.logger().info(format!(
-            "Install profiles: switching {} deck(s) to their StarDeck profile, one at a time",
+            "Install profiles: switching {} deck(s) to their SC Dock profile, one at a time",
             switches.len()
         ));
         if let Some(switch) = self.install.start(switches, tokio::time::Instant::now()) {
@@ -701,7 +703,7 @@ impl Plugin {
             "(unreadable)",
             &id,
             Err(AssistantError::InvalidArguments(
-                "StarDeck could not read this request".to_owned(),
+                "SC Dock could not read this request".to_owned(),
             )),
             wrap,
         );
@@ -892,7 +894,7 @@ impl Plugin {
             let held = tokio::time::Instant::now()
                 .saturating_duration_since(since)
                 .as_millis()
-                >= crate::keys::page_nav::HOLD_FOR_HOME_MS;
+                >= crate::keys::page_nav::HOLD_FOR_ACTIVE_MS;
             self.on_page_key(context, held);
             return;
         }
@@ -1417,7 +1419,7 @@ impl Plugin {
             None => self
                 .deck
                 .logger()
-                .debug(|| format!("page key {context}: deck {device} has no StarDeck pages")),
+                .debug(|| format!("page key {context}: deck {device} has no SC Dock pages")),
         }
     }
 
@@ -1648,14 +1650,14 @@ impl Plugin {
         for device in plan.not_installed {
             if !self.launch_unknown_logged.contains(&device) {
                 self.deck.logger().info(format!(
-                    "deck {device} has not shown StarDeck yet; open it once or use Install"
+                    "deck {device} has not shown SC Dock yet; open it once or use Install"
                 ));
                 self.launch_unknown_logged.insert(device);
             }
         }
         if !plan.switches.is_empty() {
             self.deck.logger().info(format!(
-                "opening StarDeck on {} deck(s) as the game starts",
+                "opening SC Dock on {} deck(s) as the game starts",
                 plan.switches.len()
             ));
         }
@@ -1799,7 +1801,7 @@ impl Plugin {
         );
         self.deck.logger().debug(|| {
             format!(
-                "recording the decks that showed StarDeck: {:?}",
+                "recording the decks that showed SC Dock: {:?}",
                 self.profiles.installed()
             )
         });
@@ -1868,12 +1870,12 @@ mod tests {
 
     #[test]
     fn describe_names_the_event_and_its_ids() {
-        let raw = r#"{"event":"willAppear","action":"com.cloudimperiumgames.stardeck.trigger",
+        let raw = r#"{"event":"willAppear","action":"com.pillarpoint.scdock.trigger",
             "context":"ctx","device":"dev","payload":{}}"#;
         let event = serde_json::from_str::<Inbound>(raw).expect("captured shape");
         assert_eq!(
             describe(&event, raw),
-            "<- willAppear com.cloudimperiumgames.stardeck.trigger ctx"
+            "<- willAppear com.pillarpoint.scdock.trigger ctx"
         );
     }
 

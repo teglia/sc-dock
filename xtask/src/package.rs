@@ -13,9 +13,31 @@ use crate::manifest::{PLUGIN_NAME, PLUGIN_UUID};
 const EPOCH: Duration = Duration::from_secs(1_767_225_600);
 
 const TARGET: &str = "x86_64-pc-windows-msvc";
-const BINARY: &str = "sc-streamdeck.exe";
+const BINARY: &str = "scdock.exe";
 
 pub fn run(out: Option<PathBuf>, skip_build: bool, build_only: bool) -> Result<()> {
+    let bundle = crate::plugin_dir();
+    stage(skip_build)?;
+    if build_only {
+        println!("built {}", bundle.join(BINARY).display());
+        return Ok(());
+    }
+
+    let version = format!("{}.{}", env!("CARGO_PKG_VERSION"), build_number()?);
+    let out = out.unwrap_or_else(|| {
+        crate::root()
+            .join("dist")
+            .join(format!("{PLUGIN_NAME}.streamDeckPlugin"))
+    });
+    write_package(&bundle, &out, &version)?;
+
+    println!("wrote {} — {PLUGIN_NAME} {version}", out.display());
+    println!("open it to install, or to update an installed {PLUGIN_NAME} in place");
+    Ok(())
+}
+
+/// Generates the bundle's files and puts the plugin binary among them.
+pub fn stage(skip_build: bool) -> Result<()> {
     let bundle = crate::plugin_dir();
     crate::generate::run_selected(&bundle, true)?;
 
@@ -29,24 +51,9 @@ pub fn run(out: Option<PathBuf>, skip_build: bool, build_only: bool) -> Result<(
         std::fs::copy(&built, bundle.join(BINARY))
             .with_context(|| format!("staging {} into the bundle", built.display()))?;
     }
-    if build_only {
-        println!("built {}", bundle.join(BINARY).display());
-        return Ok(());
-    }
     if !bundle.join(BINARY).is_file() {
         bail!("the bundle has no {BINARY}; run without --skip-build");
     }
-
-    let version = format!("{}.{}", env!("CARGO_PKG_VERSION"), build_number()?);
-    let out = out.unwrap_or_else(|| {
-        crate::root()
-            .join("dist")
-            .join(format!("{PLUGIN_NAME}.streamDeckPlugin"))
-    });
-    write_package(&bundle, &out, &version)?;
-
-    println!("wrote {} — {PLUGIN_NAME} {version}", out.display());
-    println!("open it to install, or to update an installed {PLUGIN_NAME} in place");
     Ok(())
 }
 
@@ -91,7 +98,7 @@ fn remapped_paths() -> Vec<String> {
         ));
     }
     flags.push(format!(
-        "--remap-path-prefix={}=/stardeck",
+        "--remap-path-prefix={}=/scdock",
         crate::root().display()
     ));
     flags

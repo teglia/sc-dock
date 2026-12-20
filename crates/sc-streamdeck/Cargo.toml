@@ -15,7 +15,7 @@ name = "sc_streamdeck"
 path = "src/lib.rs"
 
 [[bin]]
-name = "sc-streamdeck"
+name = "scdock"
 path = "src/main.rs"
 
 # The capture tool records live frames for `sc-telemetry-mock` to replay. A separate binary
@@ -41,6 +41,7 @@ png.workspace = true
 prost.workspace = true
 quick-xml.workspace = true
 resvg.workspace = true
+serde.workspace = true
 serde_json.workspace = true
 sysinfo.workspace = true
 thiserror.workspace = true

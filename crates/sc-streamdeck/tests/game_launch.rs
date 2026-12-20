@@ -89,7 +89,7 @@ async fn a_launch_switches_an_installed_deck_and_not_an_unknown_one() {
     let unknown: Vec<&str> = seen
         .iter()
         .filter_map(log_line)
-        .filter(|line| line.contains("has not shown StarDeck yet"))
+        .filter(|line| line.contains("has not shown SC Dock yet"))
         .collect();
     assert_eq!(unknown.len(), 1, "{unknown:?}");
     assert!(unknown[0].contains(DEVICE_B));
@@ -293,7 +293,7 @@ async fn a_reattached_deck_counts_its_keys_afresh() {
     let seen = app.collect_for(Duration::from_millis(800)).await;
     assert!(
         switches(&seen).is_empty(),
-        "the deck still shows StarDeck: {:?}",
+        "the deck still shows SC Dock: {:?}",
         switches(&seen)
     );
 

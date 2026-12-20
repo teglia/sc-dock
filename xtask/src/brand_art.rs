@@ -16,7 +16,7 @@ const ACCENT: &str = "#3d9df2";
 // The Absent role's default: the plugin's offline Game key.
 const OFFLINE: &str = "#4f6378";
 
-const BADGE: &str = "tools/brand/stardeck_emblem.svg";
+const BADGE: &str = "tools/brand/emblem.svg";
 
 struct Tile {
     path: &'static str,

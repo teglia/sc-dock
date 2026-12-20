@@ -219,19 +219,16 @@ pub fn short_name(name: &str) -> String {
     }
 }
 
-/// The game's CrimeStat seal, `icon_common_status_widget_crime_advocacy.svg` as it ships in
-/// the game client: the ADVOCACY band over two rings, the side bars, the point and a centre disc.
-const ADVOCACY: &str = include_str!(
-    "../../../../tools/sc-icons/9-law/crimestat__icon_common_status_widget_crime_advocacy.svg"
-);
+/// The CrimeStat badge, drawn for SC Dock: a six-sided plate, two side ticks and a centre disc.
+const ADVOCACY: &str = include_str!("../../../../tools/icons/7-place/crimestat.svg");
 /// The seal's square, in its own units.
 const ADVOCACY_SIZE: f32 = 64.0;
 /// The centre of its disc.
-const DISC: (f32, f32) = (32.4, 36.1);
+const DISC: (f32, f32) = (32.0, 32.0);
 const DISC_R: f32 = 15.4;
 
-/// The seal's shapes, white turned to the `color` of the group they are drawn in. The disc's
-/// layer is named `opacity:20` in the source file: the game draws it at 20%.
+/// The badge's shapes, white turned to the `color` of the group they are drawn in, with the disc
+/// at 20% opacity.
 static ADVOCACY_BODY: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     let body = ADVOCACY
         .find("<path")
@@ -241,10 +238,7 @@ static ADVOCACY_BODY: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| 
         .replace("<circle ", r#"<circle opacity="0.2" "#)
 });
 
-/// The game's armistice mark: a barred circle between brackets, on a 64-unit square.
-const ARMISTICE_MARK: &str = "M31,12.5c-4.8,0-9.2,1.8-12.5,4.8c-0.1,0.1-0.1,0.1-0.2,0.2c-3.7,3.4-6,8.3-6,13.6c0,10.3,8.4,18.6,18.6,18.6c5.4,0,10.3-2.3,13.7-6c3.1-3.3,5-7.8,5-12.6C49.6,20.8,41.3,12.5,31,12.5z M31,17.7c7.4,0,13.4,6,13.4,13.4c0,2.5-0.7,4.8-1.9,6.8L24.2,19.6C26.2,18.4,28.5,17.7,31,17.7z M31,44.5c-7.4,0-13.4-6-13.4-13.4c0-3,1-5.8,2.7-8L39,41.8C36.8,43.5,34,44.5,31,44.5z";
-
-/// The game's CrimeStat seal, `size` square centred on (`cx`, `cy`), in the level's colour with the
+/// The CrimeStat badge, `size` square centred on (`cx`, `cy`), in the level's colour with the
 /// level in its disc. `None` draws it in `dim` with an empty disc.
 pub fn seal(
     svg: &mut Svg,
@@ -288,7 +282,7 @@ pub fn seal(
 pub fn armistice(svg: &mut Svg, x: f32, y: f32, size: f32, color: Rgb) {
     let scale = size / 64.0;
     svg.raw(&format!(
-        r#"<g transform="translate({} {}) scale({})"><path d="{ARMISTICE_MARK}" fill="{color}"/><path d="M12 9A34 34 0 0 0 12 55M50 9A34 34 0 0 1 50 55" fill="none" stroke="{color}" stroke-width="6" stroke-linecap="round"/></g>"#,
+        r#"<g transform="translate({} {}) scale({})"><circle cx="32" cy="32" r="14" fill="none" stroke="{color}" stroke-width="5"/><path d="M22 22L42 42M12 9A34 34 0 0 0 12 55M52 9A34 34 0 0 1 52 55" fill="none" stroke="{color}" stroke-width="6" stroke-linecap="round"/></g>"#,
         n(x),
         n(y),
         scale

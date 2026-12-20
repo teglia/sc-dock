@@ -37,15 +37,15 @@ pub mod keys {
 
 /// The game's HUD icon for each mode, as rendered into the bundle.
 const ICONS: [&str; 9] = [
-    "imgs/sc/5-modes/v_set_flight_mode__icon_common_mode_scm_fly.png",
-    "imgs/sc/5-modes/v_set_guns_mode__icon_common_mode_scm_gun.png",
-    "imgs/sc/4-seat/v_enter_remote_turret__icon_common_turret.png",
-    "imgs/sc/5-modes/missiles_mode__missile_bomb.png",
-    "imgs/sc/5-modes/v_set_scan_mode__icon_common_mode_sca.png",
-    "imgs/sc/5-modes/v_set_mining_mode__icon_common_mode_scm_min.png",
-    "imgs/sc/5-modes/v_set_quantum_mode__quantum_travel.png",
-    "imgs/sc/5-modes/v_set_refuel_mode__icon_services_ship2ship_refuel.png",
-    "imgs/sc/5-modes/v_set_salvage_mode__icon_common_mode_scm_sal.png",
+    "imgs/sc/3-flight/paper-plane.png",
+    "imgs/sc/4-modes/gunsight.png",
+    "imgs/sc/2-ship/turret.png",
+    "imgs/sc/4-modes/missile.png",
+    "imgs/sc/4-modes/scan-cone.png",
+    "imgs/sc/4-modes/pickaxe.png",
+    "imgs/sc/3-flight/streaks.png",
+    "imgs/sc/4-modes/fuel.png",
+    "imgs/sc/4-modes/claw.png",
 ];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -523,7 +523,7 @@ mod tests {
     #[test]
     fn every_game_icon_is_in_the_bundle() {
         let bundle = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../com.cloudimperiumgames.stardeck.sdPlugin");
+            .join("../../com.pillarpoint.scdock.sdPlugin");
         for icon in ICONS {
             assert!(bundle.join(icon).is_file(), "{icon} is not in the bundle");
         }

@@ -1,5 +1,5 @@
 # Stream Deck Mini (3x2): the page key bottom middle, STATUS bottom right.
-name = "StarDeck Mini"
+name = "SC Dock Mini"
 deck = "mini"
 
 [[page]]

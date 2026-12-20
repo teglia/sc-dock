@@ -1,4 +1,4 @@
-//! Ship makers' logos from the game, embedded and drawn tinted or in the maker's own colours.
+//! Ship makers as plain letter marks, embedded and drawn tinted or in their own colour.
 
 use std::sync::LazyLock;
 
@@ -7,28 +7,28 @@ use crate::style::Rgb;
 
 macro_rules! logos {
     ($($code:literal => $file:literal),* $(,)?) => {
-        &[$(($code, include_str!(concat!("../../../../../tools/sc-icons/11-makers/", $file)))),*]
+        &[$(($code, include_str!(concat!("../../../../../tools/icons/8-makers/", $file)))),*]
     };
 }
 
 const SOURCES: &[(&str, &str)] = logos![
-    "AEGS" => "aegs__icon_brand_aegis.svg",
-    "ANVL" => "anvl__icon_brand_anvil.svg",
-    "XNAA" => "xnaa__icon_brand_aopoa.svg",
-    "ARGO" => "argo__icon_brand_argo.svg",
-    "BANU" => "banu__icon_brand_banu.svg",
-    "CNOU" => "cnou__icon_brand_consolidated_outland.svg",
-    "CRUS" => "crus__icon_brand_crusader.svg",
-    "DRAK" => "drak__icon_brand_drake.svg",
-    "ESPR" => "espr__logo_esperia_a.svg",
-    "GAMA" => "gama__icon_brand_gatac.svg",
-    "GRIN" => "grin__icon_brand_grey_cat.svg",
-    "KRIG" => "krig__icon_brand_kruger.svg",
-    "MRAI" => "mrai__icon_brand_mirai.svg",
-    "MISC" => "misc__icon_brand_misc.svg",
-    "ORIG" => "orig__icon_brand_origin.svg",
-    "RSI" => "rsi__icon_brand_rsi.svg",
-    "TMBL" => "tmbl__icon_brand_tumbril.svg",
+    "AEGS" => "aegs.svg",
+    "ANVL" => "anvl.svg",
+    "XNAA" => "xnaa.svg",
+    "ARGO" => "argo.svg",
+    "BANU" => "banu.svg",
+    "CNOU" => "cnou.svg",
+    "CRUS" => "crus.svg",
+    "DRAK" => "drak.svg",
+    "ESPR" => "espr.svg",
+    "GAMA" => "gama.svg",
+    "GRIN" => "grin.svg",
+    "KRIG" => "krig.svg",
+    "MRAI" => "mrai.svg",
+    "MISC" => "misc.svg",
+    "ORIG" => "orig.svg",
+    "RSI" => "rsi.svg",
+    "TMBL" => "tmbl.svg",
 ];
 
 const FILL: &str = r##"fill="#"##;
@@ -239,7 +239,6 @@ mod tests {
             Paint::Tint(Rgb(255, 0, 0)),
         );
         let document = svg.finish();
-        assert!(document.as_str().contains(r#"viewBox="0 35.9 128 56.1""#));
         let pixmap = document.rasterise(None).expect("rasterises");
         let red = |x: u32, y: u32| {
             pixmap
@@ -248,11 +247,11 @@ mod tests {
         };
         let mid = 72;
         assert!(
-            (0..8).any(|x| (mid - 20..mid + 20).any(|y| red(x, y))),
+            (0..8).any(|x| (mid - 40..mid + 40).any(|y| red(x, y))),
             "left edge"
         );
         assert!(
-            (136..144).any(|x| (mid - 20..mid + 20).any(|y| red(x, y))),
+            (134..144).any(|x| (mid - 40..mid + 40).any(|y| red(x, y))),
             "right edge"
         );
         for y in (0..20).chain(124..144) {

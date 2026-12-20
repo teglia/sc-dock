@@ -1,5 +1,6 @@
 //! Logging to the Stream Deck app log via `logMessage`, the plugin's only diagnosis path.
 
+use std::io::Write as _;
 use std::sync::atomic::{AtomicU8, Ordering};
 
 use parking_lot::Mutex;
@@ -64,6 +65,7 @@ pub const LOG_LEVEL_ENV: &str = "SC_STREAMDECK_LOG";
 
 pub struct Logger {
     out: UnboundedSender<Outbound>,
+    file: Option<Mutex<std::fs::File>>,
     level: AtomicU8,
     pinned: Option<LogLevel>,
     last_error: Mutex<Option<String>>,
@@ -83,10 +85,20 @@ impl Logger {
     fn build(out: UnboundedSender<Outbound>, pinned: Option<LogLevel>) -> Self {
         Self {
             out,
+            file: None,
             level: AtomicU8::new(pinned.unwrap_or_default().as_u8()),
             pinned,
             last_error: Mutex::new(None),
         }
+    }
+
+    /// Also writes info and up to `path`, started afresh; for an app that keeps no plugin log.
+    #[must_use]
+    pub fn with_file(mut self, path: Option<std::path::PathBuf>) -> Self {
+        self.file = path
+            .and_then(|path| std::fs::File::create(path).ok())
+            .map(Mutex::new);
+        self
     }
 
     pub fn pinned(&self) -> Option<LogLevel> {
@@ -139,14 +151,21 @@ impl Logger {
     }
 
     pub fn log(&self, level: LogLevel, message: impl Into<String>) {
-        if !self.enabled(level) {
+        let to_file = self
+            .file
+            .as_ref()
+            .filter(|_| self.enabled(level) || level <= LogLevel::Info);
+        if to_file.is_none() && !self.enabled(level) {
             return;
         }
-        let _ = self.out.send(Outbound::log_message(format!(
-            "{} {}",
-            level.label(),
-            message.into()
-        )));
+        let line = format!("{} {}", level.label(), message.into());
+        if let Some(file) = to_file {
+            let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S%.3f");
+            let _ = writeln!(file.lock(), "{now} {line}");
+        }
+        if self.enabled(level) {
+            let _ = self.out.send(Outbound::log_message(line));
+        }
     }
 }
 

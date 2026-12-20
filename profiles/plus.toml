@@ -1,5 +1,5 @@
 # Stream Deck + (4x2, four dials). No rail and no page keys: pages change by auto-switching only.
-name = "StarDeck Plus"
+name = "SC Dock Plus"
 deck = "plus"
 
 [[page]]

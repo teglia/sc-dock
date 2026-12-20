@@ -1,5 +1,5 @@
 # Galleon (3x4 keys, four dials). The Virtual deck shows these pages without the dials.
-name = "StarDeck Galleon"
+name = "SC Dock Galleon"
 deck = "galleon"
 
 [[page]]

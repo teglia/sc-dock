@@ -222,6 +222,37 @@ impl Bundles {
     }
 }
 
+/// Each page's keys (`"column,row"`) and dials (by column) as `{ action, settings }`, for a host
+/// whose scenes cannot hold pages of their own.
+pub fn surfaces(deck: &Deck, catalog: &Catalog, presets: &[Preset]) -> Result<Vec<Value>> {
+    // Opaque: VSD Craft draws its wallpaper behind every key, which hides a see-through face.
+    let placement = |mut entry: ActionEntry| {
+        entry.settings[SEE_THROUGH] = Value::Bool(false);
+        serde_json::json!({ "action": entry.uuid, "settings": entry.settings })
+    };
+    let mut bundle = Bundle::empty(deck, String::new());
+    let mut pages = Vec::new();
+    for (index, page) in deck.pages.iter().enumerate() {
+        let controllers = bundle
+            .page_controllers(deck, &page.key, &page.dial, index, "", catalog, presets)
+            .with_context(|| format!("page `{}`", page.name))?;
+        let (mut keys, mut dials) = (Map::new(), Map::new());
+        for controller in controllers {
+            let knobs = controller.kind == "Encoder";
+            for (at, entry) in controller.actions.into_iter().flatten() {
+                if knobs {
+                    let column = at.split(',').next().unwrap_or_default().to_owned();
+                    dials.insert(column, placement(entry));
+                } else {
+                    keys.insert(at, placement(entry));
+                }
+            }
+        }
+        pages.push(serde_json::json!({ "name": page.name, "keys": keys, "dials": dials }));
+    }
+    Ok(pages)
+}
+
 // A folder key's image, relative to the page that holds the key.
 fn folder_image(folder: &Folder) -> String {
     format!("Images/folder-{}.png", folder.name.to_lowercase())
@@ -246,6 +277,19 @@ struct Bundle {
 }
 
 impl Bundle {
+    fn empty(deck: &Deck, prefix: String) -> Self {
+        // clone: the deck keeps its name and model
+        Bundle {
+            files: Vec::new(),
+            images: Vec::new(),
+            profile: deck.name.clone(),
+            prefix,
+            model: deck.device.model.clone().unwrap_or_default(),
+            keys: 0,
+            dials: 0,
+        }
+    }
+
     fn build(deck: &Deck, catalog: &Catalog, presets: &[Preset]) -> Result<Self> {
         let name = deck.name.as_str();
         let Some(model) = deck.device.model.as_deref() else {
@@ -258,15 +302,8 @@ impl Bundle {
         };
 
         let inner = derived_uuid(&[name, "archive"]);
-        let mut bundle = Bundle {
-            files: Vec::new(),
-            images: Vec::new(),
-            profile: name.to_owned(),
-            prefix: format!("{PROFILES_DIR}/{name}{BUNDLE_SUFFIX}/{inner}{INNER_SUFFIX}"),
-            model: model.to_owned(),
-            keys: 0,
-            dials: 0,
-        };
+        let prefix = format!("{PROFILES_DIR}/{name}{BUNDLE_SUFFIX}/{inner}{INNER_SUFFIX}");
+        let mut bundle = Bundle::empty(deck, prefix);
 
         let ids: Vec<String> = deck
             .pages
@@ -857,7 +894,7 @@ fn insert(
     Ok(())
 }
 
-fn derived_uuid(parts: &[&str]) -> String {
+pub(crate) fn derived_uuid(parts: &[&str]) -> String {
     const PRIME: u64 = 0x0000_0100_0000_01b3;
     const OFFSETS: [u64; 2] = [0xcbf2_9ce4_8422_2325, 0x9e37_79b9_7f4a_7c15];
 

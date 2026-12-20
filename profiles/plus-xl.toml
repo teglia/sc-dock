@@ -1,5 +1,5 @@
 # Stream Deck + XL: page tabs in column 0, eight key columns, six dials.
-name = "StarDeck Plus XL"
+name = "SC Dock Plus XL"
 deck = "plus-xl"
 
 [[page]]
@@ -435,7 +435,7 @@ dial = [
 name = "Signal"
 label = "SIGNAL"
 parent = "Social"
-icon = "2-player/emote_wave__icon_common_hand.svg"
+icon = "1-player/hand.svg"
 key = [
   { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
@@ -467,7 +467,7 @@ dial = [
 name = "Happy"
 label = "HAPPY"
 parent = "Social"
-icon = "2-player/emote_cheer__icon_common_favourite.svg"
+icon = "1-player/smile.svg"
 key = [
   { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
@@ -497,7 +497,7 @@ dial = [
 name = "Hostile"
 label = "HOSTILE"
 parent = "Social"
-icon = "2-player/emote_angry__icon_common_unarmed_combat.svg"
+icon = "1-player/fist.svg"
 key = [
   { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
@@ -523,7 +523,7 @@ dial = [
 name = "Mood"
 label = "MOOD"
 parent = "Social"
-icon = "2-player/emote_bored__icon_common_user.svg"
+icon = "1-player/person.svg"
 key = [
   { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },

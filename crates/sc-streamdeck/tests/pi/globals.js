@@ -17,7 +17,7 @@ if (!dir) {
   throw new Error('usage: node globals.js <propertyinspector dir>');
 }
 
-const TRIGGER = 'com.cloudimperiumgames.stardeck.trigger';
+const TRIGGER = 'com.pillarpoint.scdock.trigger';
 const PAGES = ['Flight', 'Ship', 'Ship Weapons', 'Ship IFCS', 'On Foot', 'Social', 'Mining', 'Salvage', 'Scanning'];
 
 // [id, setting, "Same as" label or '', default], as pi.html declares each page row.

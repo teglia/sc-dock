@@ -1,4 +1,4 @@
-# assistant.toml — what the Stream Deck Assistant may set on each StarDeck action.
+# assistant.toml — what the Stream Deck Assistant may set on each SC Dock action.
 #
 # Stream Deck 8's Assistant (the app's built-in MCP, driven by an AI app) asks the plugin, per
 # action, which settings it can configure. `cargo xtask generate` turns each `[[action]]` here into
@@ -284,7 +284,7 @@ type = "boolean"
 
 [[action]]
 id = "status"
-summary = "The Game key: the StarDeck emblem coloured by the link to the game and the session (loading, menu, paused, starting), or the client's or server's frame rate."
+summary = "The Game key: the SC Dock emblem coloured by the link to the game and the session (loading, menu, paused, starting), or the client's or server's frame rate."
 requires = "Works without the game: offline it shows a grey emblem. The frame-rate views need the game's debug statistics (server.game.telemetry.debug.displayinfo=1); without them they read DEBUG OFF."
 interaction = "Press: steps through the emblem, FPS and server FPS views while frames arrive, and reconnects to the game when none arrive. It can instead be set to always reconnect, fire a game action or send a keyboard shortcut."
 
@@ -659,9 +659,9 @@ type = "boolean"
 
 [[action]]
 id = "page-nav"
-summary = "Moves its deck between the pages of a StarDeck profile: a tab that opens one page and lights while that page shows, or a home, previous, next, cycle or current-page key."
-requires = "Works without the game. Works only in StarDeck's own profiles: the Stream Deck app lets a plugin change pages only in profiles it ships."
-interaction = "Press: a page tab opens its page; home opens the first page; previous and next step one page; a cycle key steps to the next page and returns home on a hold; a current-page key returns home."
+summary = "Moves its deck between the pages of a SC Dock profile: a tab that opens one page and lights while that page shows, or a home, previous, next, cycle or current-page key."
+requires = "Works without the game. Works only in SC Dock's own profiles: the Stream Deck app lets a plugin change pages only in profiles it ships."
+interaction = "Press: a page tab opens its page; home opens the first page; previous and next step one page; a cycle key steps to the next page, and a hold opens the page for what you are doing; a current-page key returns home."
 
 [[action.setting]]
 key = "nav_kind"

@@ -173,112 +173,96 @@ mod tests {
     fn every_declared_action_uuid_maps_to_a_kind() {
         let expected = [
             (
-                "com.cloudimperiumgames.stardeck.trigger",
+                "com.pillarpoint.scdock.trigger",
                 ActionKind::Trigger,
                 TRIGGER,
             ),
             (
-                "com.cloudimperiumgames.stardeck.state-toggle",
+                "com.pillarpoint.scdock.state-toggle",
                 ActionKind::StateToggle,
                 STATE_TOGGLE,
             ),
+            ("com.pillarpoint.scdock.gauge", ActionKind::Gauge, GAUGE),
             (
-                "com.cloudimperiumgames.stardeck.gauge",
-                ActionKind::Gauge,
-                GAUGE,
-            ),
-            (
-                "com.cloudimperiumgames.stardeck.annunciator",
+                "com.pillarpoint.scdock.annunciator",
                 ActionKind::Annunciator,
                 ANNUNCIATOR,
             ),
+            ("com.pillarpoint.scdock.status", ActionKind::Status, STATUS),
             (
-                "com.cloudimperiumgames.stardeck.status",
-                ActionKind::Status,
-                STATUS,
-            ),
-            (
-                "com.cloudimperiumgames.stardeck.encoder-master-mode",
+                "com.pillarpoint.scdock.encoder-master-mode",
                 ActionKind::EncoderMasterMode,
                 ENCODER_MASTER_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-instruments",
+                "com.pillarpoint.scdock.encoder-instruments",
                 ActionKind::EncoderInstruments,
                 ENCODER_INSTRUMENTS,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-navigation",
+                "com.pillarpoint.scdock.encoder-navigation",
                 ActionKind::EncoderNavigation,
                 ENCODER_NAVIGATION,
             ),
+            ("com.pillarpoint.scdock.boost", ActionKind::Boost, BOOST),
             (
-                "com.cloudimperiumgames.stardeck.boost",
-                ActionKind::Boost,
-                BOOST,
-            ),
-            (
-                "com.cloudimperiumgames.stardeck.master-mode",
+                "com.pillarpoint.scdock.master-mode",
                 ActionKind::MasterMode,
                 MASTER_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.operator-mode",
+                "com.pillarpoint.scdock.operator-mode",
                 ActionKind::OperatorMode,
                 OPERATOR_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.quantum-drive",
+                "com.pillarpoint.scdock.quantum-drive",
                 ActionKind::QuantumDrive,
                 QUANTUM_DRIVE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.page-nav",
+                "com.pillarpoint.scdock.page-nav",
                 ActionKind::PageNav,
                 PAGE_NAV,
             ),
             (
-                "com.cloudimperiumgames.stardeck.mission",
+                "com.pillarpoint.scdock.mission",
                 ActionKind::Mission,
                 MISSION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-mission",
+                "com.pillarpoint.scdock.encoder-mission",
                 ActionKind::EncoderMission,
                 ENCODER_MISSION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.flight-instrument",
+                "com.pillarpoint.scdock.flight-instrument",
                 ActionKind::FlightInstrument,
                 FLIGHT_INSTRUMENT,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-game",
+                "com.pillarpoint.scdock.encoder-game",
                 ActionKind::EncoderGame,
                 ENCODER_GAME,
             ),
             (
-                "com.cloudimperiumgames.stardeck.ship-status",
+                "com.pillarpoint.scdock.ship-status",
                 ActionKind::ShipStatus,
                 SHIP_STATUS,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-ship",
+                "com.pillarpoint.scdock.encoder-ship",
                 ActionKind::EncoderShip,
                 ENCODER_SHIP,
             ),
             (
-                "com.cloudimperiumgames.stardeck.navigation",
+                "com.pillarpoint.scdock.navigation",
                 ActionKind::Navigation,
                 NAVIGATION,
             ),
+            ("com.pillarpoint.scdock.pilot", ActionKind::Pilot, PILOT),
             (
-                "com.cloudimperiumgames.stardeck.pilot",
-                ActionKind::Pilot,
-                PILOT,
-            ),
-            (
-                "com.cloudimperiumgames.stardeck.encoder-pilot",
+                "com.pillarpoint.scdock.encoder-pilot",
                 ActionKind::EncoderPilot,
                 ENCODER_PILOT,
             ),
@@ -295,25 +279,22 @@ mod tests {
     #[test]
     fn the_app_s_casing_of_a_uuid_does_not_matter() {
         assert_eq!(
-            ActionKind::from_uuid("COM.CloudImperiumGames.StarDeck.gauge"),
+            ActionKind::from_uuid("COM.PillarPoint.SCDock.gauge"),
             ActionKind::Gauge
         );
         assert_eq!(
-            ActionKind::from_uuid("com.cloudimperiumgames.stardeck.trigger"),
+            ActionKind::from_uuid("com.pillarpoint.scdock.trigger"),
             ActionKind::Trigger
         );
     }
 
     #[test]
     fn an_unknown_action_uuid_is_kept_verbatim() {
-        let kind = ActionKind::from_uuid("com.cloudimperiumgames.stardeck.something-new");
-        assert_eq!(
-            kind.as_str(),
-            "com.cloudimperiumgames.stardeck.something-new"
-        );
+        let kind = ActionKind::from_uuid("com.pillarpoint.scdock.something-new");
+        assert_eq!(kind.as_str(), "com.pillarpoint.scdock.something-new");
         assert!(!kind.is_implemented());
 
-        let retired = ActionKind::from_uuid("com.cloudimperiumgames.stardeck.game");
+        let retired = ActionKind::from_uuid("com.pillarpoint.scdock.game");
         assert!(
             !retired.is_implemented(),
             "the Game key is the status action now"

@@ -8,9 +8,8 @@ use resvg::usvg::fontdb;
 pub enum Face {
     #[default]
     Condensed,
-    Mono,
-    MonoLight,
-    /// CIGGEOCON: CIG's HUD digits. Digits, `.`, `-` and `:` only; the rest is Orbitron's.
+    /// Orbitron Medium, in place of CIG's own HUD digits, which this fork does not ship. The
+    /// setting keeps its name so that a saved key still reads.
     Geocon,
     Orbitron,
     Electrolize,
@@ -19,14 +18,12 @@ pub enum Face {
     Phosphor,
 }
 
-const COUNT: usize = 8;
+const COUNT: usize = 6;
 
 // Compiled in, in [`Face`] order, so rendering does not depend on the plugin directory layout.
 static FONTS: [&[u8]; COUNT] = [
     include_bytes!("../../assets/fonts/SairaCondensed-SemiBold.ttf"),
-    include_bytes!("../../assets/fonts/AudimatMono-Bold.ttf"),
-    include_bytes!("../../assets/fonts/AudimatMono-Regular.ttf"),
-    include_bytes!("../../assets/fonts/CIGGEOCON.otf"),
+    include_bytes!("../../assets/fonts/Orbitron-Medium.ttf"),
     include_bytes!("../../assets/fonts/Orbitron-Medium.ttf"),
     include_bytes!("../../assets/fonts/Electrolize-Regular.ttf"),
     include_bytes!("../../assets/fonts/Aldrich-Regular.ttf"),
@@ -46,8 +43,6 @@ pub struct Glyph {
 impl Face {
     pub const ALL: [Face; COUNT] = [
         Face::Condensed,
-        Face::Mono,
-        Face::MonoLight,
         Face::Geocon,
         Face::Orbitron,
         Face::Electrolize,
@@ -58,13 +53,11 @@ impl Face {
     fn index(self) -> usize {
         match self {
             Face::Condensed => 0,
-            Face::Mono => 1,
-            Face::MonoLight => 2,
-            Face::Geocon => 3,
-            Face::Orbitron => 4,
-            Face::Electrolize => 5,
-            Face::Aldrich => 6,
-            Face::Phosphor => 7,
+            Face::Geocon => 1,
+            Face::Orbitron => 2,
+            Face::Electrolize => 3,
+            Face::Aldrich => 4,
+            Face::Phosphor => 5,
         }
     }
 
@@ -72,8 +65,6 @@ impl Face {
     pub fn parse(name: &str) -> Option<Self> {
         match name {
             "condensed" => Some(Face::Condensed),
-            "mono" => Some(Face::Mono),
-            "mono_light" => Some(Face::MonoLight),
             "geocon" => Some(Face::Geocon),
             "orbitron" => Some(Face::Orbitron),
             "electrolize" => Some(Face::Electrolize),
@@ -249,8 +240,6 @@ mod tests {
         for face in Face::ALL {
             assert!(!face.family().is_empty(), "{face:?}");
         }
-        assert_eq!(Face::Mono.family(), Face::MonoLight.family());
-        assert!(Face::Mono.weight() > Face::MonoLight.weight());
     }
 
     #[test]
@@ -289,13 +278,10 @@ mod tests {
     }
 
     #[test]
-    fn geocon_draws_its_digits_and_hands_letters_to_orbitron() {
+    fn geocon_draws_digits_and_letters_alike() {
         let layout = Face::Geocon.layout("1.2M", true);
         let faces: Vec<Face> = layout.iter().map(|glyph| glyph.face).collect();
-        assert_eq!(
-            faces,
-            [Face::Geocon, Face::Geocon, Face::Geocon, Face::Orbitron]
-        );
+        assert_eq!(faces, [Face::Geocon; 4]);
     }
 
     #[test]
@@ -322,8 +308,6 @@ mod tests {
         for face in Face::ALL {
             let name = match face {
                 Face::Condensed => "condensed",
-                Face::Mono => "mono",
-                Face::MonoLight => "mono_light",
                 Face::Geocon => "geocon",
                 Face::Orbitron => "orbitron",
                 Face::Electrolize => "electrolize",

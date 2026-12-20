@@ -32,7 +32,7 @@ async fn connect_registers_before_anything_else_and_then_carries_traffic() {
         socket
             .send(Message::text(
                 json!({
-                    "action": "com.cloudimperiumgames.stardeck.trigger",
+                    "action": "com.pillarpoint.scdock.trigger",
                     "context": "ctx",
                     "device": "dev",
                     "event": "willAppear",

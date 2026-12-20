@@ -337,7 +337,7 @@ impl ProfileSupervisor {
         switches
     }
 
-    /// Moves each enabled, installed deck that shows another profile onto its StarDeck profile.
+    /// Moves each enabled, installed deck that shows another profile onto its SC Dock profile.
     pub fn launch_switches(&mut self) -> LaunchPlan {
         let mut plan = LaunchPlan::default();
         if !(self.enabled && self.on_launch) {
@@ -486,11 +486,13 @@ pub enum NavTarget {
     /// Zero-based.
     Page(u8),
     Home,
+    /// The page for what the player is doing now, or the first page while that is unknown.
+    Active,
     Previous,
     Next,
 }
 
-/// The page a deck shows within its StarDeck profile.
+/// The page a deck shows within its SC Dock profile.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PageView {
     pub profile: &'static str,
@@ -555,7 +557,7 @@ impl ProfileSupervisor {
         }
     }
 
-    /// Moves `device` within its StarDeck profile, even to the page it shows; `None` when it has none.
+    /// Moves `device` within its SC Dock profile, even to the page it shows; `None` when it has none.
     pub fn navigate(&mut self, device: &str, to: NavTarget, now: Instant) -> Option<Switch> {
         let view = *self.page_views().get(device)?;
         let count = u8::try_from(view.names.len())
@@ -564,6 +566,10 @@ impl ProfileSupervisor {
         let page = match to {
             NavTarget::Page(page) => page.min(count - 1),
             NavTarget::Home => 0,
+            NavTarget::Active => {
+                let resolved = self.decks.get(device)?.resolved.flatten();
+                resolved.map_or(0, |(_, page)| page)
+            }
             NavTarget::Previous => (view.current + count - 1) % count,
             NavTarget::Next => (view.current + 1) % count,
         };
@@ -655,7 +661,7 @@ mod tests {
     static TEST_PROFILES: &[DeckProfile] = &[
         DeckProfile {
             id: "full",
-            name: "StarDeck Full",
+            name: "SC Dock Full",
             device_type: 12,
             pages: &[
                 "Flight",
@@ -674,26 +680,26 @@ mod tests {
         },
         DeckProfile {
             id: "small",
-            name: "StarDeck Small",
+            name: "SC Dock Small",
             device_type: 7,
             pages: &["Flight", "On Foot", "Mining"],
             labels: &["PILOT", "SELF", "MINE"],
         },
         DeckProfile {
             id: "mid",
-            name: "StarDeck Mid",
+            name: "SC Dock Mid",
             device_type: 0,
             pages: &["Flight", "Ship", "On Foot"],
             labels: &["PILOT", "SHIP", "SELF"],
         },
     ];
 
-    const FLIGHT: Target = ("StarDeck Full", 0);
-    const SHIP: Target = ("StarDeck Full", 1);
-    const ON_FOOT: Target = ("StarDeck Full", 4);
-    const MINING: Target = ("StarDeck Full", 6);
-    const SALVAGE: Target = ("StarDeck Full", 7);
-    const SCANNING: Target = ("StarDeck Full", 8);
+    const FLIGHT: Target = ("SC Dock Full", 0);
+    const SHIP: Target = ("SC Dock Full", 1);
+    const ON_FOOT: Target = ("SC Dock Full", 4);
+    const MINING: Target = ("SC Dock Full", 6);
+    const SALVAGE: Target = ("SC Dock Full", 7);
+    const SCANNING: Target = ("SC Dock Full", 8);
 
     fn supervisor_with(decks: &[(&str, DeviceType)]) -> ProfileSupervisor {
         let mut supervisor = ProfileSupervisor {
@@ -812,7 +818,7 @@ mod tests {
 
     fn on_full(page: u8) -> PlacedPage {
         PlacedPage {
-            profile: "StarDeck Full".to_owned(),
+            profile: "SC Dock Full".to_owned(),
             page,
         }
     }
@@ -820,7 +826,7 @@ mod tests {
     fn switch_for(device: &str) -> Switch {
         Switch {
             device: device.to_owned(),
-            profile: "StarDeck Galleon",
+            profile: "SC Dock Galleon",
             page: 0,
         }
     }
@@ -951,7 +957,7 @@ mod tests {
                 pilot(OperatorMode::Salvage),
             ],
         );
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 0)]);
+        assert_eq!(targets(&decisions), vec![("SC Dock Small", 0)]);
         let missing: Vec<&String> = decisions
             .iter()
             .flat_map(|decision| &decision.missing_pages)
@@ -980,7 +986,7 @@ mod tests {
         let mut supervisor = supervisor_with(&[(DECK_A, SMALL)]);
         supervisor.set_rules(cockpit());
         let decisions = observe_all(&mut supervisor, &[walking(), flying(), walking(), flying()]);
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 1)]);
+        assert_eq!(targets(&decisions), vec![("SC Dock Small", 1)]);
         assert_eq!(warnings(&decisions), 1);
 
         supervisor.set_rules(SwitchRules::default());
@@ -1003,10 +1009,10 @@ mod tests {
         assert_eq!(
             targets(&decisions),
             vec![
-                ("StarDeck Mid", 2),
+                ("SC Dock Mid", 2),
                 ON_FOOT,
-                ("StarDeck Mid", 1),
-                ("StarDeck Full", 2)
+                ("SC Dock Mid", 1),
+                ("SC Dock Full", 2)
             ]
         );
         assert!(missing(&decisions).is_empty(), "{:?}", missing(&decisions));
@@ -1016,7 +1022,7 @@ mod tests {
     fn gunner_on_a_deck_without_either_page_stays_put() {
         let mut supervisor = supervisor_with(&[(DECK_A, SMALL)]);
         let decisions = observe_all(&mut supervisor, &[walking(), gunner(), walking(), gunner()]);
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 1)]);
+        assert_eq!(targets(&decisions), vec![("SC Dock Small", 1)]);
         let warned = missing(&decisions);
         assert_eq!(warned.len(), 2, "{warned:?}");
         assert!(
@@ -1151,7 +1157,7 @@ mod tests {
         assert!(walk(&mut supervisor, &[frozen]).is_empty());
         assert_eq!(
             walk(&mut supervisor, &[walking()]),
-            vec![("StarDeck Full", 5)]
+            vec![("SC Dock Full", 5)]
         );
     }
 
@@ -1198,7 +1204,7 @@ mod tests {
         let mut supervisor = supervisor_with(&[(DECK_A, FULL), (DECK_B, SMALL)]);
         assert_eq!(
             walk(&mut supervisor, &[walking()]),
-            vec![ON_FOOT, ("StarDeck Small", 1)]
+            vec![ON_FOOT, ("SC Dock Small", 1)]
         );
     }
 
@@ -1248,7 +1254,7 @@ mod tests {
             supervisor.install_switches(),
             vec![Switch {
                 device: DECK_A.to_owned(),
-                profile: "StarDeck Full",
+                profile: "SC Dock Full",
                 page: 4,
             }],
             "on foot before any context; the deck with no profile is left"
@@ -1404,6 +1410,21 @@ mod tests {
     }
 
     #[test]
+    fn the_active_page_follows_what_the_player_is_doing() {
+        let mut supervisor = armed();
+        let active = |supervisor: &mut ProfileSupervisor| {
+            turn(supervisor, DECK_A, NavTarget::Next).expect("moves");
+            let switch = turn(supervisor, DECK_A, NavTarget::Active).expect("moves");
+            (switch.profile, switch.page)
+        };
+        assert_eq!(active(&mut supervisor).1, 0, "nothing is known yet");
+        for context in [walking(), flying(), walking()] {
+            let page = walk(&mut supervisor, &[context]);
+            assert_eq!(vec![active(&mut supervisor)], page);
+        }
+    }
+
+    #[test]
     fn a_page_a_placement_reports_becomes_the_deck_s_page() {
         let mut supervisor = armed();
         assert!(report(&mut supervisor, DECK_A, &on_full(1)));
@@ -1446,15 +1467,15 @@ mod tests {
     #[test]
     fn a_placement_s_page_is_read_from_sd_profile_and_sd_page() {
         let galleon = |page| PlacedPage {
-            profile: "StarDeck Galleon".to_owned(),
+            profile: "SC Dock Galleon".to_owned(),
             page,
         };
         assert_eq!(
-            placed_page(&serde_json::json!({ "sd_profile": "StarDeck Galleon", "sd_page": 3 })),
+            placed_page(&serde_json::json!({ "sd_profile": "SC Dock Galleon", "sd_page": 3 })),
             Some(galleon(3))
         );
         assert_eq!(
-            placed_page(&serde_json::json!({ "sd_profile": "StarDeck Galleon", "sd_page": 900 })),
+            placed_page(&serde_json::json!({ "sd_profile": "SC Dock Galleon", "sd_page": 900 })),
             None
         );
         assert_eq!(placed_page(&serde_json::json!({ "sd_page": 3 })), None);
@@ -1578,7 +1599,7 @@ mod tests {
         let switch = supervisor
             .navigate(DECK_A, NavTarget::Page(5), start)
             .expect("a press on the current page's tab still switches");
-        assert_eq!((switch.profile, switch.page), ("StarDeck Full", 5));
+        assert_eq!((switch.profile, switch.page), ("SC Dock Full", 5));
         assert!(
             !supervisor
                 .note_page(DECK_A, &on_full(5), start)
@@ -1801,10 +1822,7 @@ mod tests {
         let plan = supervisor.launch_switches();
         assert_eq!(
             launch_targets(&plan),
-            vec![
-                (DECK_A, ("StarDeck Small", 1)),
-                (DECK_B, ("StarDeck Mid", 2))
-            ]
+            vec![(DECK_A, ("SC Dock Small", 1)), (DECK_B, ("SC Dock Mid", 2))]
         );
         supervisor.set_rules(SwitchRules {
             on_foot: PageChoice::DontSwitch,

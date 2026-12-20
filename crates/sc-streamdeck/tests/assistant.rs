@@ -27,7 +27,7 @@ fn is_reply(command: &Value, event: &str, id: &str) -> bool {
 fn served_schema(action: &str) -> Value {
     let short = action
         .strip_prefix(sc_streamdeck::keys::ACTION_PREFIX)
-        .expect("a StarDeck action");
+        .expect("a SC Dock action");
     let path = bundle().join("assistant").join(format!("{short}.json"));
     serde_json::from_str(&std::fs::read_to_string(&path).expect("schema file")).expect("JSON")
 }

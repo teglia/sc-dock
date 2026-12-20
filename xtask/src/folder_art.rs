@@ -18,7 +18,7 @@ const LABEL_MAX: f32 = 30.0;
 const LABEL_MIN: f32 = 13.0;
 const GLYPH_SIZE: f32 = 46.0;
 
-/// The PNG for a folder key showing `icon` (under `tools/sc-icons/`) above `label`.
+/// The PNG for a folder key showing `icon` (under `tools/icons/`) above `label`.
 pub fn render(root: &Path, icon: &str, label: &str) -> Result<Vec<u8>> {
     let source = root.join(assets::GLYPH_SOURCES).join(icon);
     let glyph = assets::render_svg(&source)?;
@@ -136,7 +136,7 @@ fn label_size(label: &str, options: &usvg::Options<'_>) -> Result<f32> {
 mod tests {
     use super::*;
 
-    const GLYPH: &str = "2-player/emote_wave__icon_common_hand.svg";
+    const GLYPH: &str = "1-player/hand.svg";
 
     fn tile(label: &str) -> tiny_skia::Pixmap {
         let png = render(&crate::root(), GLYPH, label).expect("renders");

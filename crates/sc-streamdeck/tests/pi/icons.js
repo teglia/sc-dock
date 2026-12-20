@@ -17,12 +17,12 @@ if (!dir) {
   throw new Error('usage: node icons.js <propertyinspector dir>');
 }
 
-const GAUGE = 'com.cloudimperiumgames.stardeck.gauge';
+const GAUGE = 'com.pillarpoint.scdock.gauge';
 
 const STUB_ICONS = [
-  { id: '3-ship/ship_status__ui_icon_vehicle_ship', group: 'Ship', name: 'Vehicle ship (ship status)' },
-  { id: '3-ship/v_close_all_doors__icon_common_door_closed_new', group: 'Ship', name: 'Door closed new (v close all doors)' },
-  { id: '10-weapons/v_weapon_pip_fade_toggle__icon_common_light_low', group: 'Weapons', name: 'Light low (v weapon pip fade toggle)' },
+  { id: '2-ship/ship', group: 'Ship', name: 'Vehicle ship (ship status)' },
+  { id: '2-ship/doors-closed', group: 'Ship', name: 'Door closed new (v close all doors)' },
+  { id: '5-weapons/aim-fade', group: 'Weapons', name: 'Light low (v weapon pip fade toggle)' },
 ];
 
 function buildDocument() {
@@ -217,9 +217,9 @@ const tests = {
     }
     const pi = open({}, 'generated');
     const offered = pi.parts().buttons.length - 6;
-    assert.ok(offered > 200, offered + ' icons offered');
+    assert.ok(offered > 100, offered + ' icons offered');
     pi.search('radiation');
-    assert.ok(pi.visible().includes('sc:11-hazard/radiation__Radiation'), pi.visible().join(', '));
+    assert.ok(pi.visible().includes('sc:6-hazard/radiation'), pi.visible().join(', '));
   },
 };
 

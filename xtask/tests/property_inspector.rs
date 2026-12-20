@@ -27,7 +27,11 @@ fn attribute_values(text: &str, attribute: &str) -> BTreeSet<String> {
 fn sections_cover_every_action_uuid() {
     let html = read("pi.html");
     let sections = attribute_values(&html, "data-action");
-    let expected: BTreeSet<String> = xtask::manifest::action_uuids().into_iter().collect();
+    // The VSD build's one action is not in the Elgato manifest.
+    let expected: BTreeSet<String> = xtask::manifest::action_uuids()
+        .into_iter()
+        .chain([sc_streamdeck::vsd::SLOT_ACTION.to_owned()])
+        .collect();
 
     assert_eq!(
         sections, expected,

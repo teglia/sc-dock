@@ -52,9 +52,9 @@ impl Schemas {
 
 #[derive(Debug, thiserror::Error)]
 pub enum AssistantError {
-    #[error("StarDeck has no action {0}")]
+    #[error("SC Dock has no action {0}")]
     UnknownAction(String),
-    #[error("StarDeck has no method {0}")]
+    #[error("SC Dock has no method {0}")]
     UnknownMethod(String),
     #[error("{0}")]
     InvalidArguments(String),
@@ -79,7 +79,7 @@ fn deck_ids() -> Vec<&'static str> {
 fn list_pages_method() -> Value {
     json!({
         "name": LIST_PAGES,
-        "description": "Lists the pages of StarDeck's profile for one Stream Deck model, to set a page tab's nav_page. Use the model of the deck the key is on.",
+        "description": "Lists the pages of SC Dock's profile for one Stream Deck model, to set a page tab's nav_page. Use the model of the deck the key is on.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -107,7 +107,7 @@ pub fn configuration_context(
     let entry = schemas.by_action.get(&short).ok_or_else(unknown)?;
     let schema = entry.as_ref().map_err(|_| {
         AssistantError::Internal(format!(
-            "StarDeck's description of {short} is missing; reinstall the plugin"
+            "SC Dock's description of {short} is missing; reinstall the plugin"
         ))
     })?;
     let methods = if short.eq_ignore_ascii_case(&PAGE_NAV[ACTION_PREFIX.len()..]) {

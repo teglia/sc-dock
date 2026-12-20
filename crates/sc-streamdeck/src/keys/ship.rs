@@ -496,12 +496,11 @@ impl Watch {
     }
 }
 
-/// The game's ship marker, `ui_icon_vehicle_ship.svg` without its ring: a fighter seen from above.
-const GLYPH: &str =
-    include_str!("../../../../tools/sc-icons/3-ship/ship_status__ui_icon_vehicle_ship.svg");
+/// The ship marker, drawn for SC Dock: a fighter seen from above.
+const GLYPH: &str = include_str!("../../../../tools/icons/2-ship/ship.svg");
 /// The glyph's square, in its own units, and the centre of the fighter in it.
 const GLYPH_SIZE: f32 = 64.0;
-const GLYPH_CENTRE: (f32, f32) = (32.0, 31.3);
+const GLYPH_CENTRE: (f32, f32) = (32.0, 32.0);
 
 static GLYPH_POINTS: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     GLYPH
@@ -813,8 +812,8 @@ mod tests {
     }
 
     #[test]
-    fn the_glyph_is_the_games_polygon() {
-        assert!(GLYPH_POINTS.starts_with("52.7,31.2 52.7,40.6"));
+    fn the_glyph_is_one_polygon() {
+        assert!(GLYPH_POINTS.split(' ').count() > 2);
         let mut svg = Svg::new();
         glyph(
             &mut svg,

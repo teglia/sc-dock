@@ -71,7 +71,7 @@ pub const PROFILE_MANUAL: &str = "profile_manual";
 pub const PROFILE_MANUAL_RETURN: &str = "profile_manual_return";
 pub const PROFILE_DECKS_OFF: &str = "profile_decks_off";
 pub const PROFILE_ON_LAUNCH: &str = "profile_on_launch";
-/// Device ids whose StarDeck profile the app is known to hold.
+/// Device ids whose SC Dock profile the app is known to hold.
 pub const INSTALLED_DECKS: &str = "installed_decks";
 pub const PASSPHRASE_FROM_GAME: &str = "passphrase_from_game";
 

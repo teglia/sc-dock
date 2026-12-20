@@ -1,5 +1,5 @@
 # Stream Deck Neo (4x2): no page keys, the touch buttons page; STATUS bottom right.
-name = "StarDeck Neo"
+name = "SC Dock Neo"
 deck = "neo"
 
 [[page]]

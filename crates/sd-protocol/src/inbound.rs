@@ -413,19 +413,16 @@ mod tests {
         let event = parse(json!({
             "event": "getConfigurationContext",
             "id": "r1",
-            "action": "com.cloudimperiumgames.stardeck.gauge"
+            "action": "com.pillarpoint.scdock.gauge"
         }));
         assert_eq!(
             event,
             Inbound::GetConfigurationContext(ConfigurationContextRequest {
                 id: "r1".into(),
-                action: "com.cloudimperiumgames.stardeck.gauge".into(),
+                action: "com.pillarpoint.scdock.gauge".into(),
             })
         );
-        assert_eq!(
-            event.ids().action,
-            Some("com.cloudimperiumgames.stardeck.gauge")
-        );
+        assert_eq!(event.ids().action, Some("com.pillarpoint.scdock.gauge"));
     }
 
     #[test]

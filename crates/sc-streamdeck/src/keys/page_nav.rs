@@ -1,4 +1,4 @@
-//! The Profile Navigation key: moves its deck between the pages of a StarDeck profile.
+//! The Profile Navigation key: moves its deck between the pages of a SC Dock profile.
 
 use serde_json::Value as Json;
 
@@ -26,8 +26,8 @@ pub mod keys {
     pub const ARROW: &str = "nav_arrow";
 }
 
-/// A press held at least this long on a cycling key goes home instead of forward.
-pub const HOLD_FOR_HOME_MS: u128 = 500;
+/// A press held at least this long on a cycling key goes to the active page instead of forward.
+pub const HOLD_FOR_ACTIVE_MS: u128 = 500;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum NavKind {
@@ -37,7 +37,7 @@ pub enum NavKind {
     Home,
     Previous,
     Next,
-    /// Press for the next page, hold for the first.
+    /// Press for the next page, hold for the one that fits what the player is doing.
     Cycle,
     /// Shows the page the deck is on; press for the first.
     Current,
@@ -70,7 +70,7 @@ impl NavKind {
             NavKind::Home | NavKind::Current => NavTarget::Home,
             NavKind::Previous => NavTarget::Previous,
             NavKind::Next => NavTarget::Next,
-            NavKind::Cycle if held => NavTarget::Home,
+            NavKind::Cycle if held => NavTarget::Active,
             NavKind::Cycle => NavTarget::Next,
         }
     }
@@ -93,102 +93,26 @@ fn also_lights(settings: &Json, page: u8) -> bool {
 
 /// The section icons a page key can show, with the label each suggests.
 pub const ICONS: &[(&str, &str, &str)] = &[
-    (
-        "flight",
-        "imgs/sc/5-modes/v_set_flight_mode__flight.png",
-        "PILOT",
-    ),
-    (
-        "combat",
-        "imgs/sc/5-modes/v_set_guns_mode__guns.png",
-        "COMBAT",
-    ),
-    (
-        "missiles",
-        "imgs/sc/5-modes/missiles_mode__missile_bomb.png",
-        "MSL",
-    ),
-    (
-        "weapons",
-        "imgs/sc/7-power/v_power_toggle_weapons__MFD-Icon-Weapons.png",
-        "WPN",
-    ),
-    (
-        "mining",
-        "imgs/sc/5-modes/v_set_mining_mode__mining.png",
-        "MINE",
-    ),
-    (
-        "salvage",
-        "imgs/sc/5-modes/v_set_salvage_mode__salvage.png",
-        "SALVAGE",
-    ),
-    (
-        "scan",
-        "imgs/sc/5-modes/v_set_scan_mode__scanning.png",
-        "SCAN",
-    ),
-    (
-        "quantum",
-        "imgs/sc/5-modes/v_set_quantum_mode__quantum_travel.png",
-        "QT",
-    ),
-    (
-        "power",
-        "imgs/sc/7-power/v_power_toggle__Engineering_Icon_ItemPowerPlant.png",
-        "POWER",
-    ),
-    (
-        "shields",
-        "imgs/sc/7-power/v_power_toggle_shields__icon-shield.png",
-        "SHIELDS",
-    ),
-    (
-        "lights",
-        "imgs/sc/3-ship/v_lights__icon_common_ship_headlight.png",
-        "LIGHTS",
-    ),
-    (
-        "doors",
-        "imgs/sc/3-ship/v_toggle_all_doors__icon_common_Doors.png",
-        "DOORS",
-    ),
-    (
-        "landing",
-        "imgs/sc/6-flight/v_toggle_landing_system__icon_common_landing_gear.png",
-        "LAND",
-    ),
-    (
-        "comms",
-        "imgs/sc/3-ship/v_target_hail__icon_common_comms_audio_call.png",
-        "COMMS",
-    ),
-    (
-        "radar",
-        "imgs/sc/3-ship/v_invoke_ping__icon_common_radar.png",
-        "RADAR",
-    ),
-    (
-        "starmap",
-        "imgs/sc/2-player/v_starmap__icon_common_starmap_navigate.png",
-        "NAV",
-    ),
-    (
-        "on_foot",
-        "imgs/sc/2-player/visor_wipe__icon_common_helmet.png",
-        "ON FOOT",
-    ),
-    (
-        "systems",
-        "imgs/sc/7-power/v_power_toggle__icon_common_power_status.png",
-        "SYSTEMS",
-    ),
-    ("home", "imgs/sc/2-player/mobiglas__home.png", "HOME"),
-    (
-        "turret",
-        "imgs/sc/4-seat/v_enter_remote_turret__icon_common_turret.png",
-        "TURRET",
-    ),
+    ("flight", "imgs/sc/3-flight/paper-plane.png", "PILOT"),
+    ("combat", "imgs/sc/4-modes/gunsight.png", "COMBAT"),
+    ("missiles", "imgs/sc/4-modes/missile.png", "MSL"),
+    ("weapons", "imgs/sc/2-ship/weapons.png", "WPN"),
+    ("mining", "imgs/sc/4-modes/pickaxe.png", "MINE"),
+    ("salvage", "imgs/sc/4-modes/claw.png", "SALVAGE"),
+    ("scan", "imgs/sc/4-modes/scan-cone.png", "SCAN"),
+    ("quantum", "imgs/sc/3-flight/streaks.png", "QT"),
+    ("power", "imgs/sc/2-ship/power.png", "POWER"),
+    ("shields", "imgs/sc/2-ship/shields.png", "SHIELDS"),
+    ("lights", "imgs/sc/2-ship/lights-on.png", "LIGHTS"),
+    ("doors", "imgs/sc/2-ship/doors.png", "DOORS"),
+    ("landing", "imgs/sc/3-flight/gear.png", "LAND"),
+    ("comms", "imgs/sc/2-ship/hail.png", "COMMS"),
+    ("radar", "imgs/sc/2-ship/ping.png", "RADAR"),
+    ("starmap", "imgs/sc/1-player/map.png", "NAV"),
+    ("on_foot", "imgs/sc/1-player/visor-wipe.png", "ON FOOT"),
+    ("systems", "imgs/sc/2-ship/power.png", "SYSTEMS"),
+    ("home", "imgs/sc/1-player/house.png", "HOME"),
+    ("turret", "imgs/sc/2-ship/turret.png", "TURRET"),
 ];
 
 fn icon_path(id: &str) -> Option<&'static str> {
@@ -356,11 +280,13 @@ fn draw(
         pin(&mut svg, 18.0, 16.0, ink);
     }
     if let Some(view) = picture.view {
-        if !matches!(picture.kind, NavKind::Current | NavKind::Cycle) {
-            let name = view
-                .names
-                .get(usize::from(view.current))
-                .map_or_else(String::new, |name| name.to_uppercase());
+        let name = view
+            .names
+            .get(usize::from(view.current))
+            .map_or_else(String::new, |name| name.to_uppercase());
+        // A cycling key is labelled with the page it is on, unless it has a label of its own.
+        let labelled = picture.kind == NavKind::Cycle && picture.label == name;
+        if picture.kind != NavKind::Current && !labelled {
             let fitted = fit(&name, Slot::new(80.0, 13.0, 9.0));
             let width = crate::render::font::width(&fitted.text, fitted.size);
             svg.raw(&format!(
@@ -495,7 +421,7 @@ mod tests {
     use serde_json::json;
 
     const VIEW: PageView = PageView {
-        profile: "StarDeck Plus",
+        profile: "SC Dock Plus",
         current: 1,
         names: &["Flight", "Combat", "On Foot"],
     };
@@ -530,7 +456,7 @@ mod tests {
         let kind = NavKind::from_settings(&cycle);
         assert!(kind.waits_for_release());
         assert_eq!(kind.target(&cycle, false), NavTarget::Next);
-        assert_eq!(kind.target(&cycle, true), NavTarget::Home);
+        assert_eq!(kind.target(&cycle, true), NavTarget::Active);
         for (name, target) in [
             ("home", NavTarget::Home),
             ("prev", NavTarget::Previous),

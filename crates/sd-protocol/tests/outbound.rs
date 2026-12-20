@@ -223,27 +223,27 @@ fn settings_commands_carry_an_opaque_blob() {
     );
 
     let global = Outbound::SetGlobalSettings {
-        context: "com.cloudimperiumgames.stardeck".to_owned(),
+        context: "com.pillarpoint.scdock".to_owned(),
         payload: json!({ "host": "127.0.0.1", "port": 50051 }),
     };
     assert_eq!(
         wire(&global),
         json!({
             "event": "setGlobalSettings",
-            "context": "com.cloudimperiumgames.stardeck",
+            "context": "com.pillarpoint.scdock",
             "payload": { "host": "127.0.0.1", "port": 50051 }
         })
     );
 
     let get = Outbound::GetGlobalSettings {
-        context: "com.cloudimperiumgames.stardeck".to_owned(),
+        context: "com.pillarpoint.scdock".to_owned(),
         id: "startup".to_owned(),
     };
     assert_eq!(
         wire(&get),
         json!({
             "event": "getGlobalSettings",
-            "context": "com.cloudimperiumgames.stardeck",
+            "context": "com.pillarpoint.scdock",
             "id": "startup"
         })
     );
@@ -252,7 +252,7 @@ fn settings_commands_carry_an_opaque_blob() {
 #[test]
 fn send_to_property_inspector_carries_action_and_context() {
     let command = Outbound::SendToPropertyInspector {
-        action: "com.cloudimperiumgames.stardeck.trigger".to_owned(),
+        action: "com.pillarpoint.scdock.trigger".to_owned(),
         context: CONTEXT.to_owned(),
         payload: json!({ "actions": ["v_toggle_landing_system"] }),
     };
@@ -260,7 +260,7 @@ fn send_to_property_inspector_carries_action_and_context() {
         wire(&command),
         json!({
             "event": "sendToPropertyInspector",
-            "action": "com.cloudimperiumgames.stardeck.trigger",
+            "action": "com.pillarpoint.scdock.trigger",
             "context": CONTEXT,
             "payload": { "actions": ["v_toggle_landing_system"] }
         })
@@ -270,7 +270,7 @@ fn send_to_property_inspector_carries_action_and_context() {
 #[test]
 fn switch_to_profile_targets_a_device_and_may_omit_the_page() {
     let no_page = Outbound::SwitchToProfile {
-        context: "com.cloudimperiumgames.stardeck".to_owned(),
+        context: "com.pillarpoint.scdock".to_owned(),
         device: "3d9ce4375d551ebd0630ab716161f1f2".to_owned(),
         payload: SwitchToProfilePayload {
             profile: "SC Pilot (SD+)".to_owned(),
@@ -281,14 +281,14 @@ fn switch_to_profile_targets_a_device_and_may_omit_the_page() {
         wire(&no_page),
         json!({
             "event": "switchToProfile",
-            "context": "com.cloudimperiumgames.stardeck",
+            "context": "com.pillarpoint.scdock",
             "device": "3d9ce4375d551ebd0630ab716161f1f2",
             "payload": { "profile": "SC Pilot (SD+)" }
         })
     );
 
     let paged = Outbound::SwitchToProfile {
-        context: "com.cloudimperiumgames.stardeck".to_owned(),
+        context: "com.pillarpoint.scdock".to_owned(),
         device: "3d9ce4375d551ebd0630ab716161f1f2".to_owned(),
         payload: SwitchToProfilePayload {
             profile: "SC Pilot (SD+)".to_owned(),
@@ -299,7 +299,7 @@ fn switch_to_profile_targets_a_device_and_may_omit_the_page() {
         wire(&paged),
         json!({
             "event": "switchToProfile",
-            "context": "com.cloudimperiumgames.stardeck",
+            "context": "com.pillarpoint.scdock",
             "device": "3d9ce4375d551ebd0630ab716161f1f2",
             "payload": { "profile": "SC Pilot (SD+)", "page": 1 }
         })

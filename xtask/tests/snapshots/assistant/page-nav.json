@@ -21,7 +21,7 @@
         },
         {
           "const": "cycle",
-          "title": "Page key (press for next, hold for home)"
+          "title": "Page key (press for next, hold for where you are)"
         },
         {
           "const": "current",

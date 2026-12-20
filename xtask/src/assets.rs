@@ -12,7 +12,7 @@ pub const FALLBACK_DIR: &str = "imgs/fallback";
 
 pub const DERIVED_DIR: &str = "imgs/derived";
 
-pub const GLYPH_SOURCES: &str = "tools/sc-icons";
+pub const GLYPH_SOURCES: &str = "tools/icons";
 
 pub const GLYPH_DIR: &str = "imgs/sc";
 
@@ -542,7 +542,7 @@ mod tests {
 
     #[test]
     fn every_declared_glyph_has_a_source_and_renders() {
-        let sources = glyph_sources(&root()).expect("tools/sc-icons lists");
+        let sources = glyph_sources(&root()).expect("tools/icons lists");
         let inputs = inputs();
         let declared: Vec<&str> = inputs
             .assets
@@ -553,7 +553,7 @@ mod tests {
         for glyph in &declared {
             assert!(
                 sources.iter().any(|source| source == glyph),
-                "assets.toml names glyph `{glyph}`, which tools/sc-icons lacks"
+                "assets.toml names glyph `{glyph}`, which tools/icons lacks"
             );
         }
 

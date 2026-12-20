@@ -2912,7 +2912,7 @@ mod tests {
                 assert!(header_words(&document).is_empty(), "{look:?}");
                 assert!(header_logo(&document).is_none(), "{look:?}");
             } else {
-                assert_eq!(header_words(&document), ["CUTLASS BLACK"], "{look:?}");
+                assert_eq!(header_words(&document), ["BLACK"], "{look:?}");
                 assert!(header_logo(&document).is_some(), "{look:?}");
             }
             assert!(document.contains(">ARMS<"), "{look:?} keeps its tabs");
@@ -2929,11 +2929,13 @@ mod tests {
     }
 
     #[test]
-    fn the_header_logo_stands_cap_high_on_the_baseline() {
+    fn the_header_logo_fits_the_cap_height() {
         let (x, y, _, h) = header_logo(&drawn((Tab::Def, 0), &calm(), false)).expect("a logo");
         assert!(rounded(x, LEFT), "{x}");
-        assert!(rounded(h, cap()), "{h} against {}", cap());
-        assert!(rounded(y + h, HEAD), "{y} + {h}");
+        let drake = maker::logo("DRAK").expect("a logo");
+        let (_, want_y, _, want_h) = logo_box(drake.aspect(), LEFT, cap());
+        assert!(rounded(h, want_h), "{h} against {want_h}");
+        assert!(rounded(y, want_y), "{y} against {want_y}");
     }
 
     #[test]

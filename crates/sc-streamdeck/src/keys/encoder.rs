@@ -293,7 +293,7 @@ mod tests {
 
     fn rotate(ticks: i32) -> Inbound {
         parse(&format!(
-            r#"{{"event":"dialRotate","action":"com.cloudimperiumgames.stardeck.encoder-instruments",
+            r#"{{"event":"dialRotate","action":"com.pillarpoint.scdock.encoder-instruments",
                 "context":"ctx","device":"dev",
                 "payload":{{"controller":"Encoder","settings":{{}},"ticks":{ticks},
                 "pressed":false}}}}"#
@@ -302,7 +302,7 @@ mod tests {
 
     fn touch(hold: bool) -> Inbound {
         parse(&format!(
-            r#"{{"event":"touchTap","action":"com.cloudimperiumgames.stardeck.encoder-instruments",
+            r#"{{"event":"touchTap","action":"com.pillarpoint.scdock.encoder-instruments",
                 "context":"ctx","device":"dev",
                 "payload":{{"controller":"Encoder","settings":{{}},"tapPos":[124,60],
                 "hold":{hold}}}}}"#
@@ -311,7 +311,7 @@ mod tests {
 
     fn dial(event: &str) -> Inbound {
         parse(&format!(
-            r#"{{"event":"{event}","action":"com.cloudimperiumgames.stardeck.encoder-instruments",
+            r#"{{"event":"{event}","action":"com.pillarpoint.scdock.encoder-instruments",
                 "context":"ctx","device":"dev",
                 "payload":{{"controller":"Encoder","settings":{{}}}}}}"#
         ))
@@ -346,7 +346,7 @@ mod tests {
     #[test]
     fn a_keypad_event_is_not_an_encoder_gesture() {
         let key_down = parse(
-            r#"{"event":"keyDown","action":"com.cloudimperiumgames.stardeck.trigger","context":"ctx",
+            r#"{"event":"keyDown","action":"com.pillarpoint.scdock.trigger","context":"ctx",
                 "device":"dev","payload":{"settings":{}}}"#,
         );
         assert_eq!(gesture(&key_down), None);

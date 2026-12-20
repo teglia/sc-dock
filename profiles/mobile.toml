@@ -1,5 +1,5 @@
 # Stream Deck Mobile (5x3): the MK2 pages; xtask/tests/decks.rs holds the two equal.
-name = "StarDeck Mobile"
+name = "SC Dock Mobile"
 deck = "mobile"
 
 [[page]]

@@ -3169,14 +3169,14 @@ mod tests {
         ] {
             assert_eq!(Gauge::new("X", value).value_face(), face, "{value}");
         }
-        let light = Gauge {
+        let chosen = Gauge {
             style: GaugeStyle {
-                value_font: FontFace::MonoLight,
+                value_font: FontFace::Electrolize,
                 ..GaugeStyle::default()
             },
             ..Gauge::new("X", "73")
         };
-        assert_eq!(light.value_face(), (FontFace::MonoLight, true));
+        assert_eq!(chosen.value_face(), (FontFace::Electrolize, true));
     }
 
     #[test]
@@ -4008,7 +4008,11 @@ mod tests {
 
     #[test]
     fn the_label_follows_the_value_font_and_fits_by_its_metrics() {
-        for font in [FontFace::Orbitron, FontFace::MonoLight, FontFace::Phosphor] {
+        for font in [
+            FontFace::Orbitron,
+            FontFace::Electrolize,
+            FontFace::Phosphor,
+        ] {
             for (name, style) in labelled() {
                 let family = format!(r#"font-family="{}""#, font.family());
                 let styled = GaugeStyle {

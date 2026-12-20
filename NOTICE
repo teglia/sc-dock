@@ -1,19 +1,20 @@
-StarDeck
-Copyright Cloud Imperium Games
+SC Dock
+An unofficial fork of StarDeck. Copyright Cloud Imperium Games. Changes by Pillarpoint, 2026.
 
 This product includes software developed by Cloud Imperium Games.
 The Star Citizen Developer Terms and Licence in LICENSE covers this product.
 
-These files are not covered by that licence. See tools/sc-icons/LICENSE.md:
-- tools/sc-icons/: Star Citizen UI icons and ship makers' logos.
-- tools/brand/stardeck_emblem.svg and com.cloudimperiumgames.stardeck.sdPlugin/imgs/: StarDeck
-  brand art.
-- crates/sc-streamdeck/assets/fonts/CIGGEOCON.otf: a Cloud Imperium Games font.
+This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space
+Industries or Cloud Imperium Games.
+
+The fork does not contain the parts of StarDeck under the separate Cloud Imperium Games asset
+licence: the Star Citizen UI icons, the ship makers' logos, the StarDeck brand art and the
+CIGGEOCON font. tools/make-icons.py draws the icons that replace them. README.md lists the other
+changes.
 
 Third-party fonts in crates/sc-streamdeck/assets/fonts/:
 - Aldrich, Electrolize, Orbitron, Saira Condensed and VT323, licensed under the SIL Open Font
   License 1.1. See OFL.txt in that folder.
-- Audimat Mono by SMeltery. See LICENSES/LicenseRef-AudimatMono.txt.
 
 The plugin binary contains third-party Rust crates. THIRD_PARTY_LICENSES.md lists every bundled
 dependency and its license. THIRD_PARTY_NOTICES.txt contains their full license and notice texts.

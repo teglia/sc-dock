@@ -2,7 +2,7 @@
 
 macro_rules! plugin_uuid {
     () => {
-        "com.cloudimperiumgames.stardeck"
+        "com.pillarpoint.scdock"
     };
 }
 
@@ -31,3 +31,4 @@ pub mod stale;
 pub mod style;
 pub mod switching;
 pub mod tick;
+pub mod vsd;

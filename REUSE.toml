@@ -2,23 +2,16 @@ version = 1
 
 # First-party code, configuration and documentation.
 [[annotations]]
-path = ["crates/**", "xtask/**", "deckview/**", "tools/**", "profiles/**", "com.cloudimperiumgames.stardeck.sdPlugin/**", ".cargo/**", "*.toml", "*.md", "*.sh", "Cargo.lock", "NOTICE", ".gitignore", "scripts/**", "THIRD_PARTY_LICENSES.md"]
+path = ["crates/**", "xtask/**", "deckview/**", "tools/**", "profiles/**", "vsd/**", "com.pillarpoint.scdock.sdPlugin/**", ".cargo/**", "*.toml", "*.md", "*.sh", "Cargo.lock", "NOTICE", ".gitignore", "scripts/**", "THIRD_PARTY_LICENSES.md"]
 SPDX-FileCopyrightText = "Cloud Imperium Games"
 SPDX-License-Identifier = "LicenseRef-StarCitizen-Developer-Terms"
 
-# Star Citizen UI icons, ship makers' logos and the StarDeck brand art. See tools/sc-icons/LICENSE.md.
+# Icons and brand art drawn for this fork by tools/make-icons.py.
 [[annotations]]
-path = ["tools/sc-icons/**", "tools/brand/stardeck_emblem.svg", "com.cloudimperiumgames.stardeck.sdPlugin/imgs/**", "crates/sc-streamdeck/assets/fonts/CIGGEOCON.otf"]
+path = ["tools/make-icons.py", "tools/icons/**", "tools/brand/**", "com.pillarpoint.scdock.sdPlugin/imgs/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "Cloud Imperium Games"
-SPDX-License-Identifier = "LicenseRef-CIG-Assets"
-
-# Golden test images: renders by this code that can include the CIG icons above.
-[[annotations]]
-path = "crates/sc-streamdeck/tests/golden/**"
-precedence = "override"
-SPDX-FileCopyrightText = "Cloud Imperium Games"
-SPDX-License-Identifier = "LicenseRef-StarCitizen-Developer-Terms AND LicenseRef-CIG-Assets"
+SPDX-FileCopyrightText = "2026 Pillarpoint"
+SPDX-License-Identifier = "LicenseRef-StarCitizen-Developer-Terms"
 
 # Third-party fonts under the SIL Open Font License 1.1. Their copyright lines are in OFL.txt.
 [[annotations]]
@@ -56,14 +49,6 @@ path = ["crates/sc-streamdeck/assets/fonts/OFL.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "The font authors listed in this file"
 SPDX-License-Identifier = "OFL-1.1"
-
-# Audimat Mono: the font names no licence. Legal must confirm one before publication, or the font
-# must be removed. See LICENSES/LicenseRef-AudimatMono.txt.
-[[annotations]]
-path = ["crates/sc-streamdeck/assets/fonts/AudimatMono-*.ttf"]
-precedence = "override"
-SPDX-FileCopyrightText = "2005 SMeltery"
-SPDX-License-Identifier = "LicenseRef-AudimatMono"
 
 # A compilation of third-party licence texts. Some texts carry SPDX tags of their own components,
 # which don't apply to this file.

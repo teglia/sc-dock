@@ -26,7 +26,7 @@ pub mod effect_keys {
     pub const OFFLINE: &str = "status_fx_offline";
 }
 
-const EMBLEM: &str = include_str!("../../../../../tools/brand/stardeck_emblem.svg");
+const EMBLEM: &str = include_str!("../../../../../tools/brand/emblem.svg");
 
 /// Ticks for one lap of the running border: 2.4 s.
 pub const LAP_STEPS: u64 = 32;

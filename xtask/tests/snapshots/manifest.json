@@ -1,11 +1,11 @@
 {
-  "Name": "StarDeck",
+  "Name": "SC Dock (Unofficial)",
   "Version": "1.0.1.0",
-  "Author": "Cloud Imperium Games",
-  "UUID": "com.cloudimperiumgames.stardeck",
-  "Description": "Ship telemetry and action triggers for Star Citizen. Requires the in-game telemetry service to be enabled.",
+  "Author": "Pillarpoint, from code by Cloud Imperium Games",
+  "UUID": "com.pillarpoint.scdock",
+  "Description": "Ship telemetry and action triggers for Star Citizen. Requires the in-game telemetry service to be enabled. Unofficial: not endorsed or supported by Cloud Imperium Games.",
   "Icon": "imgs/plugin",
-  "Category": "StarDeck",
+  "Category": "SC Dock (Unofficial)",
   "CategoryIcon": "imgs/category",
   "SDKVersion": 3,
   "Software": {
@@ -17,11 +17,11 @@
       "MinimumVersion": "10"
     }
   ],
-  "CodePathWin": "sc-streamdeck.exe",
+  "CodePathWin": "scdock.exe",
   "PropertyInspectorPath": "propertyinspector/pi.html",
   "Actions": [
     {
-      "UUID": "com.cloudimperiumgames.stardeck.trigger",
+      "UUID": "com.pillarpoint.scdock.trigger",
       "Name": "Trigger Action",
       "Tooltip": "Fire a Star Citizen action, such as toggling the landing gear.",
       "Description": "assistant/trigger.md",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.state-toggle",
+      "UUID": "com.pillarpoint.scdock.state-toggle",
       "Name": "State Toggle",
       "Tooltip": "Fire an action and mirror the resulting ship state back onto the key.",
       "Description": "assistant/state-toggle.md",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.gauge",
+      "UUID": "com.pillarpoint.scdock.gauge",
       "Name": "Gauge",
       "Tooltip": "Display a live telemetry value, such as altitude or fuel.",
       "Description": "assistant/gauge.md",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.boost",
+      "UUID": "com.pillarpoint.scdock.boost",
       "Name": "Boost",
       "Tooltip": "Boost in one key: output while it spools, reserves while it runs, red when critical.",
       "Description": "assistant/boost.md",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.master-mode",
+      "UUID": "com.pillarpoint.scdock.master-mode",
       "Name": "Master Mode",
       "Tooltip": "The ship's master mode — Navigation, SCM or SMP — and a press to switch.",
       "Description": "assistant/master-mode.md",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.operator-mode",
+      "UUID": "com.pillarpoint.scdock.operator-mode",
       "Name": "Operator Mode",
       "Tooltip": "The seat's operator mode — flight, guns, missiles, scanning, mining… — and a press to change it.",
       "Description": "assistant/operator-mode.md",
@@ -156,7 +156,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.quantum-drive",
+      "UUID": "com.pillarpoint.scdock.quantum-drive",
       "Name": "Quantum Drive",
       "Tooltip": "The quantum drive: ready, aligning, travelling or cooling down, with spool, calibration and destination.",
       "Description": "assistant/quantum-drive.md",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.navigation",
+      "UUID": "com.pillarpoint.scdock.navigation",
       "Name": "Navigation",
       "Tooltip": "Where you are: the place, its parent and how deep it sits. Press to zoom out a level, hold to come back.",
       "Description": "assistant/navigation.md",
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.mission",
+      "UUID": "com.pillarpoint.scdock.mission",
       "Name": "Mission",
       "Tooltip": "The contract you track: objectives done, time left, and a flash when an objective completes.",
       "Description": "assistant/mission.md",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.flight-instrument",
+      "UUID": "com.pillarpoint.scdock.flight-instrument",
       "Name": "Flight Instrument",
       "Tooltip": "One flight instrument (heading, speed, altitude, radar altitude, vertical speed or atmosphere) as digits, a graphic or a lens.",
       "Description": "assistant/flight-instrument.md",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.pilot",
+      "UUID": "com.pillarpoint.scdock.pilot",
       "Name": "Pilot",
       "Tooltip": "Your CrimeStat as the game's emblem, or your name with it; an armistice badge where weapons are locked.",
       "Description": "assistant/pilot.md",
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.ship-status",
+      "UUID": "com.pillarpoint.scdock.ship-status",
       "Name": "Ship Status",
       "Tooltip": "One vital of the ship you are seated in: shields, hull, fuel, or all of them, with low and critical warnings.",
       "Description": "assistant/ship-status.md",
@@ -270,9 +270,9 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.page-nav",
+      "UUID": "com.pillarpoint.scdock.page-nav",
       "Name": "Profile Navigation",
-      "Tooltip": "Move between the pages of a StarDeck profile: a tab, home, next, previous or a page key.",
+      "Tooltip": "Move between the pages of a SC Dock profile: a tab, home, next, previous or a page key.",
       "Description": "assistant/page-nav.md",
       "SettingsSchema": "assistant/page-nav.json",
       "Icon": "imgs/actions/page-nav",
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.annunciator",
+      "UUID": "com.pillarpoint.scdock.annunciator",
       "Name": "Annunciator",
       "Tooltip": "Display one of the ten ship annunciator lamps.",
       "Description": "assistant/annunciator.md",
@@ -334,7 +334,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.status",
+      "UUID": "com.pillarpoint.scdock.status",
       "Name": "Game",
       "Tooltip": "Show the telemetry connection state; press to force a reconnect.",
       "Description": "assistant/status.md",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-master-mode",
+      "UUID": "com.pillarpoint.scdock.encoder-master-mode",
       "Name": "Master Mode",
       "Tooltip": "Turn right for NAV, left for SCM; push to cycle.",
       "Description": "assistant/encoder-master-mode.md",
@@ -383,7 +383,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-instruments",
+      "UUID": "com.pillarpoint.scdock.encoder-instruments",
       "Name": "Flight Instruments",
       "Tooltip": "Instruments and readouts on the dial display; turn to switch, or set the turn to act.",
       "Description": "assistant/encoder-instruments.md",
@@ -413,7 +413,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-navigation",
+      "UUID": "com.pillarpoint.scdock.encoder-navigation",
       "Name": "Navigation",
       "Tooltip": "Location and quantum travel on the dial display; turn for the other page, push for QT mode.",
       "Description": "assistant/encoder-navigation.md",
@@ -443,7 +443,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-game",
+      "UUID": "com.pillarpoint.scdock.encoder-game",
       "Name": "Game",
       "Tooltip": "The game session's state and its frame rate over time on the dial display; push for the other tab.",
       "Description": "assistant/encoder-game.md",
@@ -473,7 +473,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-mission",
+      "UUID": "com.pillarpoint.scdock.encoder-mission",
       "Name": "Mission",
       "Tooltip": "The contract you track and its current objective on the dial display; push for the other tab.",
       "Description": "assistant/encoder-mission.md",
@@ -503,7 +503,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-pilot",
+      "UUID": "com.pillarpoint.scdock.encoder-pilot",
       "Name": "Pilot",
       "Tooltip": "Your name and CrimeStat, and the law where you are, on the dial display; push for the other tab.",
       "Description": "assistant/encoder-pilot.md",
@@ -533,7 +533,7 @@
       }
     },
     {
-      "UUID": "com.cloudimperiumgames.stardeck.encoder-ship",
+      "UUID": "com.pillarpoint.scdock.encoder-ship",
       "Name": "Ship",
       "Tooltip": "Shields, hull, fuel, weapon preset and countermeasures of the ship you are seated in, on tabs.",
       "Description": "assistant/encoder-ship.md",
@@ -565,56 +565,62 @@
   ],
   "Profiles": [
     {
-      "Name": "profiles/StarDeck MK2",
+      "Name": "profiles/SC Dock MK2",
       "DeviceType": 0,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck XL",
+      "Name": "profiles/SC Dock XL",
       "DeviceType": 2,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Plus",
+      "Name": "profiles/SC Dock Plus",
       "DeviceType": 7,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Plus XL",
+      "Name": "profiles/SC Dock Plus XL",
       "DeviceType": 13,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Galleon",
+      "Name": "profiles/SC Dock Galleon",
       "DeviceType": 12,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Virtual",
+      "Name": "profiles/SC Dock Virtual",
       "DeviceType": 11,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Mini",
+      "Name": "profiles/SC Dock Mini",
       "DeviceType": 1,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Neo",
+      "Name": "profiles/SC Dock Neo",
       "DeviceType": 9,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "profiles/StarDeck Mobile",
+      "Name": "profiles/SC Dock Mobile",
       "DeviceType": 3,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/SC Dock N4 Pro",
+      "DeviceType": 1004,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     }

@@ -1,5 +1,5 @@
 # Stream Deck MK2 (5x3): STATUS bottom right and the page key beside it on every page.
-name = "StarDeck MK2"
+name = "SC Dock MK2"
 deck = "mk2"
 
 [[page]]
